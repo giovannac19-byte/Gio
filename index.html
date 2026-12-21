@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Gio Ferreira turns what people really do into strategy. Design researcher and speaker on human behaviour, research and decision-making.">
+<meta name="description" content="Gio Ferreira is a senior design researcher and research leader who turns human behaviour into strategy. Speaker on behaviour, research and leadership.">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}html{scroll-behavior:smooth}</style>
 <title>Gio Ferreira</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -122,6 +122,17 @@
   .applies li { padding-block: 14px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
   .applies li b { font-weight: 600; }
   .applies li span { color: var(--ink-soft); font-size: .95rem; }
+
+  /* How I lead */
+  .values { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .value { border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .value h3 { font-size: 1.35rem; }
+  .value p { font-size: .93rem; }
+  .growth { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px 40px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: clamp(24px, 4vw, 36px); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .growth h3 { font-size: clamp(1.5rem, 3.4vw, 2rem); font-weight: 500; }
+  .growth ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .growth li { display: flex; gap: 12px; align-items: baseline; }
+  .growth li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transform: translateY(-2px); }
 
   /* Speaking */
   .talks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
@@ -269,6 +280,7 @@
 
   /* Tablet */
   @media (max-width: 900px) {
+    .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .principles { gap: 36px 36px; }
     .bring { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .bring > div:last-child { grid-column: span 2; }
@@ -276,7 +288,8 @@
   /* Phone */
   @media (max-width: 700px) {
     body { font-size: 1rem; }
-    .crowd-body, .principles, .bring, .flow, .talks, .routes, .applies ul { grid-template-columns: minmax(0, 1fr); }
+    .crowd-body, .principles, .bring, .flow, .talks, .routes, .applies ul, .growth { grid-template-columns: minmax(0, 1fr); }
+    .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .flow { gap: 30px; }
     .step:not(:last-child)::after { right: auto; left: 50%; top: auto; bottom: -21px; transform: translateX(-50%) rotate(135deg); }
     .bring > div:last-child { grid-column: auto; }
@@ -318,25 +331,25 @@
 
   <header class="hero">
     <div class="swatches load" aria-hidden="true"><span style="background:var(--p-blue)"></span><span style="background:var(--p-sage)"></span><span style="background:var(--p-butter)"></span><span style="background:var(--p-lilac)"></span><span style="background:var(--p-peach)"></span></div>
-    <p class="eyebrow load">Design researcher · Behavioural strategist · Speaker</p>
+    <p class="eyebrow load">Senior design researcher · Research leader · Speaker</p>
     <div class="hero-grid">
       <div class="hero-main">
         <h1 class="load d2">Hi, I'm <em>Gio.</em></h1>
-        <p class="lede load d3">I help organisations make better decisions by understanding how people really behave. Research is where I start. Strategy is where it pays off.</p>
+        <p class="lede load d3">I help organisations make better decisions by understanding how people really behave, and I build teams that turn that understanding into action.</p>
         <div class="ctas load d4"><a class="btn solid" href="#speaking">Book me to speak</a><a class="btn ghost" href="#work">Work with me</a></div>
       </div>
       <aside class="now load d4" aria-label="Right now">
         <p class="eyebrow">Right now</p>
         <ul>
           <li><i style="background:var(--p-blue)"></i>Senior Design Researcher at Lloyds Banking Group</li>
-          <li><i style="background:var(--p-lilac)"></i>Finishing a master's at HEC Paris</li>
-          <li><i style="background:var(--p-peach)"></i>Raising a very opinionated two-year-old</li>
+          <li><i style="background:var(--p-lilac)"></i>Newly graduated: Master's from HEC Paris</li>
+          <li><i style="background:var(--p-peach)"></i>Raising a very opinionated three-year-old</li>
           <li><i style="background:var(--p-butter)"></i>Stuck on a puzzle game, happily</li>
         </ul>
       </aside>
     </div>
     <nav class="load d4" aria-label="Sections">
-      <a href="#what">What I do</a><a href="#speaking">Speaking</a><a href="#work">Work with me</a><a href="#off">Off the clock</a><a href="#contact">Get in touch</a>
+      <a href="#what">What I do</a><a href="#lead">How I lead</a><a href="#speaking">Speaking</a><a href="#work">Work with me</a><a href="#off">Off the clock</a><a href="#contact">Get in touch</a>
     </nav>
   </header>
 
@@ -379,6 +392,29 @@
         <li><b>Customer journeys and service design</b><span>Finding where people hesitate, give up or lose trust.</span></li>
         <li><b>Communications and content</b><span>Words people understand and act on, especially about money.</span></li>
         <li><b>Change and adoption</b><span>Why new tools and processes stall, and how to get people on board.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="lead">
+    <div class="head">
+      <p class="eyebrow">How I lead</p>
+      <h2>Open, honest and kind. <em>Funny is a given.</em></h2>
+      <p class="soft">I lead by making it safe to say what you really think, and by caring about where each person wants to go next. Good teams are built on trust, and trust comes from honesty and kindness, every day.</p>
+    </div>
+    <div class="values">
+      <div class="value" style="background:var(--p-blue)"><h3>Open</h3><p>Decisions, context and the reasons behind them are shared, not kept in a meeting room.</p></div>
+      <div class="value" style="background:var(--p-sage)"><h3>Approachable</h3><p>My door, chat and calendar are open. No question is too small or too early.</p></div>
+      <div class="value" style="background:var(--p-butter)"><h3>Honest</h3><p>Clear, direct feedback, given with care. People always know where they stand.</p></div>
+      <div class="value" style="background:var(--p-peach)"><h3>Kind</h3><p>High standards and kindness work together. People do their best work when they feel supported.</p></div>
+    </div>
+    <div class="growth">
+      <div><p class="eyebrow">What I care about most</p><h3>Growth is <em>the whole point.</em></h3></div>
+      <ul>
+        <li>Development plans built around what each person wants, not a template</li>
+        <li>Stretch opportunities, with support to land them</li>
+        <li>Regular, honest conversations about progress</li>
+        <li>Celebrating wins out loud, and learning from misses without blame</li>
       </ul>
     </div>
   </section>
@@ -432,7 +468,7 @@
     <div class="head">
       <p class="eyebrow">Work with me</p>
       <h2>What I bring <em>to a team.</em></h2>
-      <p class="soft">Senior research experience in financial services, a strategic eye, and a way of working that gets stakeholders to listen.</p>
+      <p class="soft">Senior research and leadership experience in financial services, a strategic eye, and a way of working that gets stakeholders to listen and act.</p>
     </div>
     <div class="bring">
       <div style="background:var(--p-blue)">
@@ -451,26 +487,29 @@
         <p>Body language, a pause before an answer, the thing someone doesn't quite say. I notice it, and I'm good at predicting what people will do next. It's almost magic, though really it's years of paying very close attention.</p>
       </div>
     </div>
-    <div class="principles" style="margin-top:44px">
+    <div class="head" style="margin-top:48px;margin-bottom:20px">
+      <p class="eyebrow">My strongest areas</p>
+    </div>
+    <div class="principles">
       <div>
         <span class="chip" style="background:var(--p-blue)"></span>
-        <h3>Asking better questions</h3>
-        <p>A lot of my job happens before any research starts. I help stakeholders work out what they really need to know, so nobody builds a beautiful answer to the wrong question.</p>
+        <h3>Strategy</h3>
+        <p>I connect customer behaviour to business direction, and help leaders decide what to do and, just as importantly, what not to do.</p>
       </div>
       <div>
         <span class="chip" style="background:var(--p-sage)"></span>
-        <h3>Bringing users into the room</h3>
-        <p>Whatever we're deciding, the people we're designing for are part of the conversation, even when they can't be there themselves.</p>
+        <h3>OKRs that mean something</h3>
+        <p>Objectives and key results that teams understand and believe in, linking research and design work to measurable outcomes.</p>
       </div>
       <div>
         <span class="chip" style="background:var(--p-butter)"></span>
-        <h3>Making insight stick</h3>
-        <p>Interviews, playbacks, workshops: I make them enjoyable, because people act on what they remember. I joke a lot, and I take the work very seriously.</p>
+        <h3>Performance</h3>
+        <p>Clear expectations, honest feedback and regular check-ins, so people know where they stand and how to get better.</p>
       </div>
       <div>
         <span class="chip" style="background:var(--p-peach)"></span>
-        <h3>Committed to the outcome</h3>
-        <p>Insight only counts when it changes a decision, so I stay with it until it does.</p>
+        <h3>Knowledge into action</h3>
+        <p>Insight only counts when it changes a decision. I turn what we know into plans, priorities and next steps people can own.</p>
       </div>
     </div>
     <div class="head" style="margin-top:56px;margin-bottom:8px">
@@ -485,9 +524,9 @@
     <div class="study">
       <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></span>
       <div>
-        <p class="eyebrow">Currently studying</p>
-        <h3>Master's degree at HEC Paris</h3>
-        <p class="soft">In the final stretch, alongside a full-time job and a two-year-old. Coffee has been very supportive.</p>
+        <p class="eyebrow">Education</p>
+        <h3>Master's degree, HEC Paris</h3>
+        <p class="soft">Completed in December 2026, alongside a full-time job and a toddler. Coffee deserves an honorary degree.</p>
       </div>
     </div>
     <div class="section-cta">
@@ -524,13 +563,13 @@
 
       <div class="tile t-plain span6">
         <span class="k">Where my week goes, roughly</span>
-        <div class="week" role="img" aria-label="A rough split of my week: full-time job, toddler, master's degree, sleep, and a tiny sliver for hobbies">
+        <div class="week" role="img" aria-label="A rough split of my week: full-time job, a three-year-old, sleep, reading and learning, and a tiny sliver for hobbies">
           <span style="width:36%;background:var(--p-blue)"></span><span style="width:30%;background:var(--p-peach)"></span><span style="width:16%;background:var(--p-lilac)"></span><span style="width:16%;background:var(--p-sage)"></span><span style="width:2%;background:var(--p-butter)"></span>
         </div>
         <ul class="legend">
           <li><i style="background:var(--p-blue)"></i>Full-time job</li>
-          <li><i style="background:var(--p-peach)"></i>My two-year-old daughter</li>
-          <li><i style="background:var(--p-lilac)"></i>Master's at HEC Paris</li>
+          <li><i style="background:var(--p-peach)"></i>My three-year-old daughter</li>
+          <li><i style="background:var(--p-lilac)"></i>Reading and learning (old master's habits)</li>
           <li><i style="background:var(--p-sage)"></i>Sleep (generously rounded up)</li>
           <li><i style="background:var(--p-butter)"></i>Hobbies</li>
         </ul>
@@ -695,11 +734,11 @@
   // Reveal sections as people scroll
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if ('IntersectionObserver' in window && !reduce) {
-    const groups = ['.thesis > *', 'section .head', '.crowd-body', '.step', '.applies li', '.talk', '.formats', '.section-cta', '.principles > div', '.bring > div', '.path li', '.study', '.info .tile', '.route', '.ways', 'footer'];
+    const groups = ['.thesis > *', 'section .head', '.crowd-body', '.step', '.value', '.growth', '.applies li', '.talk', '.formats', '.section-cta', '.principles > div', '.bring > div', '.path li', '.study', '.info .tile', '.route', '.ways', 'footer'];
     const targets = [];
     groups.forEach(sel => document.querySelectorAll(sel).forEach((el, i) => {
       el.classList.add('sr');
-      if (/principles|bring|path|tile|thesis|step|talk|applies|route/.test(sel)) el.style.setProperty('--d', (i % 4) * 0.1 + 's');
+      if (/principles|bring|path|tile|thesis|step|talk|applies|route|value/.test(sel)) el.style.setProperty('--d', (i % 4) * 0.1 + 's');
       targets.push(el);
     }));
     document.documentElement.classList.add('sr-ready');
