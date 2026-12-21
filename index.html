@@ -168,19 +168,25 @@
   .past { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; align-items: stretch; }
   .talk-photo { margin: 0; border-radius: 22px; overflow: hidden; min-height: 260px; }
   .talk-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; display: block; }
-  .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; }
-  .skills > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .skills > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px 22px 24px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   .skills .chip { width: 36px; height: 6px; border-radius: 3px; }
   .skills p { color: var(--ink-soft); font-size: .97rem; }
   .talk h3 { font-size: 1.2rem; }
   .past .wink { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; color: var(--ink); }
 
   /* Stats + track record */
-  .stats { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-  .stats > div { border-top: 2px solid var(--accent); padding-top: 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .stats { margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .stats > div { background: var(--p-lilac); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .stats b { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.4rem, 3vw, 1.75rem); line-height: 1.15; }
   .stats span { color: var(--ink-soft); font-size: .95rem; }
-  .track { margin-top: 40px; display: flex; flex-direction: column; gap: 10px; }
+  .track { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: clamp(22px, 4vw, 32px); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .edu { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+  .edu ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .edu li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding-block: 9px; border-bottom: 1px solid var(--line); font-size: .95rem; }
+  .edu li:last-child { border-bottom: 0; }
+  .edu li b { font-weight: 600; }
+  .edu li span { color: var(--ink-soft); font-size: .88rem; }
   .track .orgs { font-family: var(--font-display); font-size: clamp(1.15rem, 2.6vw, 1.4rem); line-height: 1.5; max-width: none; }
   .track .orgs i { color: var(--accent); font-style: normal; padding-inline: 4px; }
 
@@ -381,7 +387,7 @@
   /* Phone */
   @media (max-width: 700px) {
     body { font-size: 1rem; }
-    .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+    .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .past { grid-template-columns: minmax(0, 1fr) !important; }
     .report-body, .stats { grid-template-columns: minmax(0, 1fr); }
     .crowd-body, .principles, .bring, .flow, .talks, .routes, .applies ul, .growth, .lenses, .room, .past { grid-template-columns: minmax(0, 1fr); }
@@ -538,8 +544,17 @@
     </div>
     <div class="track">
       <p class="eyebrow">Track record</p>
-      <p class="orgs">Lloyds Banking Group <i>·</i> Clara Technologies <i>·</i> PensionBee <i>·</i> agency work for Booking.com <i>·</i> MSc, HEC Paris</p>
+      <p class="orgs">Lloyds Banking Group <i>·</i> Clara Technologies <i>·</i> PensionBee <i>·</i> agency work for Booking.com</p>
       <p class="soft">Currently working on B2B mortgage journeys at one of the UK's largest lenders. Full history on LinkedIn.</p>
+      <div class="edu">
+        <p class="eyebrow">Education</p>
+        <ul>
+          <li><b>MSc Innovation and Entrepreneurship</b><span>HEC Paris, 2026</span></li>
+          <li><b>Executive Leadership for Global Business and Politics</b><span>Yale School of Management, 2024</span></li>
+          <li><b>Creativity, Problem Solving and Design Thinking</b><span>University of Cambridge Online, 2024</span></li>
+          <li><b>BA Digital Design</b><span>Centro Universitário SENAC, 2014</span></li>
+        </ul>
+      </div>
     </div>
     <div class="section-cta">
       <a class="btn solid" href="mailto:giovannacferreira@icloud.com?subject=Let%27s%20talk">Start a conversation</a>
