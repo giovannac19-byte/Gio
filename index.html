@@ -159,6 +159,14 @@
   .past .also { border-radius: 22px; padding: clamp(24px, 4vw, 34px); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
   .past .also ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
   .talks-label { margin: 8px 0 16px; }
+  .past { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; align-items: stretch; }
+  .talk-photo { margin: 0; border-radius: 22px; overflow: hidden; min-height: 260px; }
+  .talk-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; display: block; }
+  .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; }
+  .skills > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .skills .chip { width: 36px; height: 6px; border-radius: 3px; }
+  .skills p { color: var(--ink-soft); font-size: .97rem; }
+  .talk h3 { font-size: 1.2rem; }
   .past .wink { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; color: var(--ink); }
 
   /* Speaking */
@@ -331,6 +339,7 @@
 
   /* Tablet */
   @media (max-width: 900px) {
+    .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .principles { gap: 36px 36px; }
     .bring { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -339,6 +348,8 @@
   /* Phone */
   @media (max-width: 700px) {
     body { font-size: 1rem; }
+    .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+    .past { grid-template-columns: minmax(0, 1fr) !important; }
     .crowd-body, .principles, .bring, .flow, .talks, .routes, .applies ul, .growth, .lenses, .room, .past { grid-template-columns: minmax(0, 1fr); }
     .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .flow { gap: 30px; }
@@ -414,36 +425,27 @@
     <div class="head">
       <p class="eyebrow">What I do</p>
       <h2>From how people behave <em>to what you should do about it.</em></h2>
-      <p class="soft">Most teams have data. Fewer know what it means for Monday's decision. That gap is where I work. I find out what people actually do, and why, and turn it into choices a business can make.</p>
+      <p class="soft">Most teams have data. Fewer know what it means for Monday's decision. That gap is where I work.</p>
     </div>
     <div class="flow">
       <div class="step" style="background:var(--p-blue)">
         <span class="n">Step 1 · Understand</span>
         <h3>Research that gets to the why</h3>
-        <p>Qualitative research is my home ground. I go underneath the numbers and the assumptions to find the behaviour that explains them.</p>
+        <p>Qualitative research is my home ground.</p>
         <ul class="tags"><li>Interviews</li><li>Usability testing</li><li>Focus groups</li><li>Ethnography</li><li>Archetypes</li></ul>
       </div>
       <div class="step" style="background:var(--p-lilac)">
         <span class="n">Step 2 · Interpret</span>
         <h3>Making sense of behaviour</h3>
-        <p>People say one thing and do another. Usually for good reasons. I look at the habits and shortcuts around a decision, then use EAST to make the right choice easier to take.</p>
+        <p>People say one thing and do another. I work out why.</p>
         <ul class="tags"><li>Biases and heuristics</li><li>Mental models</li><li>EAST framework</li></ul>
       </div>
       <div class="step" style="background:var(--p-sage)">
         <span class="n">Step 3 · Apply</span>
         <h3>Strategy you can act on</h3>
-        <p>I frame the opportunity, tie it to the bigger picture and help leaders ask better questions before they spend the money.</p>
-        <ul class="tags"><li>Jobs to be Done</li><li>How Might We</li><li>Impact vs effort</li><li>Opportunity framing</li></ul>
+        <p>I frame the opportunity and help leaders decide before they spend.</p>
+        <ul class="tags"><li>Jobs to be Done</li><li>How Might We</li><li>Impact vs effort</li><li>SWOT</li><li>PESTLE</li></ul>
       </div>
-    </div>
-    <div class="applies">
-      <p class="eyebrow">Where human behaviour changes the answer</p>
-      <ul>
-        <li><b>Product and proposition strategy</b><span>Building what people will use. What they say they'd use is a different thing.</span></li>
-        <li><b>Customer journeys and service design</b><span>Spotting the exact moment people give up.</span></li>
-        <li><b>Communications and content</b><span>Words people understand and act on. Especially about money.</span></li>
-        <li><b>Change and adoption</b><span>Why new tools stall. And what actually gets people on board.</span></li>
-      </ul>
     </div>
   </section>
 
@@ -458,22 +460,20 @@
     <div class="head">
       <p class="eyebrow">How I lead</p>
       <h2>Open, honest and kind. <em>Funny is a given.</em></h2>
-      <p class="soft">I want people to say what they actually think. And I care where each of them wants to go next. Trust comes from honesty and kindness, practised daily. There isn't a shortcut.</p>
+      <p class="soft">I want people to say what they actually think. And I care where each of them wants to go next.</p>
     </div>
     <div class="values">
-      <div class="value" style="background:var(--p-blue)"><h3>Open</h3><p>Decisions and the reasons behind them get shared. They don't stay in the meeting room.</p></div>
-      <div class="value" style="background:var(--p-sage)"><h3>Approachable</h3><p>Ask me anything, any time. No question is too small or too early.</p></div>
-      <div class="value" style="background:var(--p-butter)"><h3>Honest</h3><p>Direct feedback, given with care. You'll always know where you stand.</p></div>
-      <div class="value" style="background:var(--p-peach)"><h3>Kind</h3><p>High standards and kindness aren't opposites. People do their best work when they feel backed.</p></div>
+      <div class="value" style="background:var(--p-blue)"><h3>Open</h3><p>Decisions and the reasons behind them get shared.</p></div>
+      <div class="value" style="background:var(--p-sage)"><h3>Approachable</h3><p>No question is too small.</p></div>
+      <div class="value" style="background:var(--p-butter)"><h3>Honest</h3><p>You'll always know where you stand.</p></div>
+      <div class="value" style="background:var(--p-peach)"><h3>Kind</h3><p>High standards, delivered kindly.</p></div>
     </div>
     <div class="growth">
       <div><p class="eyebrow">What I care about most</p><h3>Growth is <em>the whole point.</em></h3></div>
       <ul>
-        <li>Development plans built around what each person wants</li>
-        <li>Mentoring researchers and designers, as part of the day job</li>
-        <li>Stretch work, with someone in your corner while you do it</li>
-        <li>Regular, honest talks about progress</li>
-        <li>Wins celebrated loudly. Misses learned from, without blame.</li>
+        <li>Development plans built around each person</li>
+        <li>Stretch work, with someone in your corner</li>
+        <li>Wins celebrated loudly. Misses learned from.</li>
       </ul>
     </div>
   </section>
@@ -482,82 +482,33 @@
     <div class="head">
       <p class="eyebrow">Work with me</p>
       <h2>What I bring <em>to a team.</em></h2>
-      <p class="soft">Over ten years of research across banking, fintech, start-ups and agency work. A strategic head. And a way of working that gets senior stakeholders to listen, then act.</p>
+      <p class="soft">Over ten years of research across banking, fintech, start-ups and agency work.</p>
     </div>
-    <div class="bring">
-      <div style="background:var(--p-blue)">
-        <div class="vis ai" aria-hidden="true"><span style="width:30%"></span><span style="width:18%"></span><span style="width:40%"></span></div>
-        <h3>AI for faster, sturdier insights</h3>
-        <p>I use AI to speed up synthesis and to stress-test what I'm seeing. Faster insight, same rigour.</p>
-      </div>
-      <div style="background:var(--p-sage)">
-        <div class="vis pestle" aria-hidden="true"><span>P</span><span>E</span><span>S</span><span>T</span><span>L</span><span>E</span></div>
-        <h3>Analysis that guides strategy</h3>
-        <p>PESTLE and SWOT let me place what users tell us inside the wider business and regulatory picture. That's how research ends up shaping strategy.</p>
-      </div>
-      <div style="background:var(--p-lilac)">
-        <div class="vis eye" aria-hidden="true"><svg viewBox="0 0 64 40"><path d="M4 20c8-11 18-15 28-15s20 4 28 15c-8 11-18 15-28 15S12 31 4 20z"/><circle cx="32" cy="20" r="8"/><circle cx="32" cy="20" r="3" class="spark"/><path class="spark" d="M55 3l1.2 3.3L59.5 7.5 56.2 8.7 55 12 53.8 8.7 50.5 7.5 53.8 6.3z"/></svg></div>
-        <h3>Reading people (almost magic)</h3>
-        <p>Body language. A pause before an answer. I notice it, and I'm usually right about what someone will do next. It looks like magic. It's really years of paying close attention.</p>
-      </div>
-    </div>
-    <div class="room">
-      <div class="room-head">
-        <p class="eyebrow">In the room</p>
-        <h3>Comfortable with <em>senior audiences.</em></h3>
-        <p class="soft">Most of my work happens in front of people. Leaders, cross-functional teams, clients. That's the part I enjoy most.</p>
-      </div>
-      <ul>
-        <li><b>Workshops and ideation sessions</b><span>I design and run them with senior stakeholders to turn research into shared decisions.</span></li>
-        <li><b>Presenting to leadership</b><span>Complex findings, told as a clear story with a recommendation at the end.</span></li>
-        <li><b>Alignment across disciplines</b><span>Product, design, engineering, risk and the business, pointed at the same problem.</span></li>
-        <li><b>Client and customer relationships</b><span>Agency research for national and global brands, and a year in customer success before that.</span></li>
-      </ul>
-    </div>
-
-    <div class="head" style="margin-top:48px;margin-bottom:20px">
-      <p class="eyebrow">My strongest areas</p>
-    </div>
-    <div class="principles">
-      <div>
-        <span class="chip" style="background:var(--m-blue)"></span>
-        <h3>Strategy</h3>
-        <p>I link customer behaviour to business direction and help leaders decide what to do. Also what to stop doing.</p>
-      </div>
-      <div>
-        <span class="chip" style="background:var(--m-sage)"></span>
-        <h3>OKRs that mean something</h3>
-        <p>Objectives a team understands and believes in, with key results that show whether research and design actually moved anything.</p>
-      </div>
-      <div>
-        <span class="chip" style="background:var(--m-butter)"></span>
-        <h3>Performance</h3>
-        <p>Clear expectations and honest, frequent feedback. Nobody should be surprised at review time.</p>
-      </div>
-      <div>
-        <span class="chip" style="background:var(--m-peach)"></span>
-        <h3>Knowledge into action</h3>
-        <p>Insight only counts when it changes a decision. I turn it into plans that someone owns.</p>
-      </div>
+    <div class="skills">
+      <div><span class="chip" style="background:var(--m-blue)"></span><h3>Strategy</h3><p>Linking behaviour to business direction. Including what to stop doing.</p></div>
+      <div><span class="chip" style="background:var(--m-sage)"></span><h3>OKRs and performance</h3><p>Goals a team believes in. Feedback with no surprises.</p></div>
+      <div><span class="chip" style="background:var(--m-butter)"></span><h3>Knowledge into action</h3><p>Insight turned into plans that someone owns.</p></div>
+      <div><span class="chip" style="background:var(--m-lilac)"></span><h3>Senior and client audiences</h3><p>Workshops, leadership playbacks and client relationships.</p></div>
+      <div><span class="chip" style="background:var(--m-peach)"></span><h3>AI-assisted research</h3><p>Faster synthesis, same rigour.</p></div>
+      <div><span class="chip" style="background:var(--m-blue)"></span><h3>Reading people</h3><p>Pauses, body language, what's left unsaid. Almost magic.</p></div>
     </div>
     <div class="head" style="margin-top:56px;margin-bottom:8px">
       <p class="eyebrow">Experience</p>
       <h3>Different sectors, <em>always people.</em></h3>
-      <p class="soft">Banking, pensions, start-ups, online education and agency work for global brands like Booking.com. Started in Brazil in 2012. Still curious.</p>
     </div>
     <ol class="path">
-      <li><span class="org">Lloyds Banking Group<span class="role">Lead Design Researcher. Strategic research across complex financial products, working with senior stakeholders. I also mentor researchers and designers.</span></span><span class="when">2022 – now</span></li>
-      <li><span class="org">Clara Technologies<span class="role">Senior UX Researcher. Generative research with founders and investors for a global start-up platform, and the archetypes that kept teams aligned.</span></span><span class="when">2021 – 2022</span></li>
-      <li><span class="org">PensionBee<span class="role">UX Researcher, after a year as Customer Success Manager. I wrote a monthly customer behaviour report to keep cross-functional teams close to what customers were doing.</span></span><span class="when">2019 – 2021</span></li>
-      <li><span class="org">Inglês 200h<span class="role">UX Researcher and Designer for an online learning platform with over 20,000 students.</span></span><span class="when">2015 – 2016</span></li>
-      <li><span class="org">UOL and Mercedes Sanchez<span class="role">Where it started: research internships in Brazil, including client work for Booking.com.</span></span><span class="when">2012 – 2014</span></li>
+      <li><span class="org">Lloyds Banking Group<span class="role">Lead Design Researcher</span></span><span class="when">2022 – now</span></li>
+      <li><span class="org">Clara Technologies<span class="role">Senior UX Researcher</span></span><span class="when">2021 – 2022</span></li>
+      <li><span class="org">PensionBee<span class="role">UX Researcher, previously Customer Success Manager</span></span><span class="when">2019 – 2021</span></li>
+      <li><span class="org">Inglês 200h<span class="role">UX Researcher and Designer</span></span><span class="when">2015 – 2016</span></li>
+      <li><span class="org">UOL and Mercedes Sanchez<span class="role">UX research internships, Brazil</span></span><span class="when">2012 – 2014</span></li>
     </ol>
     <div class="study">
       <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></span>
       <div>
         <p class="eyebrow">Education</p>
         <h3>MSc Innovation and Entrepreneurship, HEC Paris</h3>
-        <p class="soft">Finished in December 2026, alongside a full-time job and a toddler. Coffee deserves an honorary degree.</p>
+        <p class="soft">Finished in December 2026, alongside a full-time job and a toddler.</p>
         <ul class="creds">
           <li><b>BA Digital Design</b><span>Centro Universitário SENAC, 2014</span></li>
           <li><b>Executive Leadership for Global Business and Politics</b><span>Yale School of Management, 2024</span></li>
@@ -628,30 +579,23 @@
     <div class="head">
       <p class="eyebrow">Speaking</p>
       <h2>Ready for <em>a bigger stage.</em></h2>
-      <p class="soft">I've spent years giving internal talks, running workshops and presenting to senior leaders. Now I want to take it outside. If you're putting together a conference, meetup or podcast, I'd love to be on the line-up.</p>
+      <p class="soft">Years of internal talks, workshops and leadership playbacks. Now I'd like to take it outside.</p>
     </div>
     <div class="past">
+      <figure class="talk-photo"><img src="talk-natter.jpg" width="1000" height="943" alt="Gio presenting with a microphone next to a screen showing her title slide: Get in loser, we're innovating UX research" loading="lazy"></figure>
       <div class="feature">
-        <span class="k">Internal talk · My favourite so far</span>
-        <h3>Get in, loser. <em>Let's talk about research.</em></h3>
-        <p>A Mean Girls themed talk on what innovation really means for design research. Lots of real examples, one message: don't be afraid to innovate. Stay open-minded, flexible and accountable, and be ready for the changes coming our way.</p>
+        <span class="k">Natter · Manchester</span>
+        <h3>Get in loser, <em>we're innovating UX research.</em></h3>
+        <p>A Mean Girls themed talk on what innovation means for design research. The message: don't be afraid of it. Stay open-minded, flexible and accountable.</p>
         <p class="wink">On Wednesdays, we innovate.</p>
-      </div>
-      <div class="also">
-        <span class="k">Also on the record</span>
-        <ul>
-          <li>Workshops and ideation sessions with senior stakeholders</li>
-          <li>Research playbacks to leadership and cross-functional teams</li>
-          <li>A monthly customer behaviour report, presented to cross-functional teams at PensionBee</li>
-        </ul>
       </div>
     </div>
     <p class="eyebrow talks-label">Talks I'd love to give</p>
     <div class="talks">
-      <div class="talk"><span class="bar-top" style="background:var(--m-blue)"></span><h3>Every chart is a crowd</h3><p>Your dashboard is hiding people. This talk finds them, and makes the case that the outliers are often the point.</p><span class="for">For product, data and leadership teams</span></div>
-      <div class="talk"><span class="bar-top" style="background:var(--m-sage)"></span><h3>Behaviour is the strategy</h3><p>Understanding what people do beats shipping another feature. With real examples of behaviour changing a business decision.</p><span class="for">For strategy, product and design leaders</span></div>
-      <div class="talk"><span class="bar-top" style="background:var(--m-peach)"></span><h3>Funny and taken seriously</h3><p>How to present insight so it sticks. And so people look forward to the next playback, for once.</p><span class="for">For researchers, designers and anyone who presents</span></div>
-      <div class="talk"><span class="bar-top" style="background:var(--m-lilac)"></span><h3>Reading the room</h3><p>The pause before an answer. The thing nobody quite says. What they tell you in research, and in any meeting.</p><span class="for">For researchers, managers and client-facing teams</span></div>
+      <div class="talk"><span class="bar-top" style="background:var(--m-blue)"></span><h3>Every chart is a crowd</h3><p>Finding the people hiding in your dashboard.</p></div>
+      <div class="talk"><span class="bar-top" style="background:var(--m-sage)"></span><h3>Behaviour is the strategy</h3><p>Why understanding people beats shipping features.</p></div>
+      <div class="talk"><span class="bar-top" style="background:var(--m-peach)"></span><h3>Funny and taken seriously</h3><p>Presenting insight so it sticks.</p></div>
+      <div class="talk"><span class="bar-top" style="background:var(--m-lilac)"></span><h3>Reading the room</h3><p>What pauses and body language tell you.</p></div>
     </div>
     <div class="formats">
       <span class="k">Formats</span>
@@ -695,13 +639,13 @@
       <div class="route" style="background:var(--p-blue)">
         <p class="eyebrow">Organising an event?</p>
         <h3>Book a talk or workshop</h3>
-        <p>Tell me about the event and when it is. I'll get back to you.</p>
+        <p>Tell me about the event and when it is.</p>
         <a class="btn solid" href="mailto:giovannacferreira@icloud.com?subject=Speaking%20enquiry">Send a speaking enquiry</a>
       </div>
       <div class="route" style="background:var(--p-sage)">
         <p class="eyebrow">Want to work together?</p>
         <h3>Start a conversation</h3>
-        <p>Curious about research, behaviour or strategy? I'm always up for a chat. Email me or find me on LinkedIn.</p>
+        <p>Always up for a chat about research, behaviour or strategy.</p>
         <a class="btn solid" href="mailto:giovannacferreira@icloud.com?subject=Let%27s%20talk">Start a conversation</a>
       </div>
     </div>
@@ -844,7 +788,7 @@
   // Reveal sections as people scroll
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if ('IntersectionObserver' in window && !reduce) {
-    const groups = ['.thesis > *', '.room', '.past > div', 'section .head', '.crowd-body', '.step', '.value', '.growth', '.applies li', '.talk', '.formats', '.section-cta', '.principles > div', '.bring > div', '.path li', '.study', '.info .tile', '.route', '.ways', 'footer'];
+    const groups = ['.skills > div', '.thesis > *', '.room', '.past > div', 'section .head', '.crowd-body', '.step', '.value', '.growth', '.applies li', '.talk', '.formats', '.section-cta', '.principles > div', '.bring > div', '.path li', '.study', '.info .tile', '.route', '.ways', 'footer'];
     const targets = [];
     groups.forEach(sel => document.querySelectorAll(sel).forEach((el, i) => {
       el.classList.add('sr');
