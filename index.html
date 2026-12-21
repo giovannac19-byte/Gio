@@ -205,15 +205,21 @@
 
   /* Experience + study */
   .path { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-  .path li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px; padding-block: 26px; border-top: 1px solid var(--line); }
+  .path li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px; padding-block: 22px; border-top: 1px solid var(--line); }
   .path li:last-child { border-bottom: 1px solid var(--line); }
   .path .org { font-family: var(--font-display); font-size: 1.6rem; line-height: 1.2; }
-  .path .role { display: block; font-family: var(--font-body); font-size: .98rem; color: var(--ink-soft); margin-top: 4px; }
+  .path .role { display: block; font-family: var(--font-body); font-size: .95rem; line-height: 1.55; color: var(--ink-soft); margin-top: 6px; max-width: 58ch; }
+  .path .org { flex: 1 1 380px; min-width: 0; }
+  .path .when { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .path .when { font-size: .74rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
   .study { margin-top: 44px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px 28px; align-items: start; background: var(--p-lilac); border-radius: 22px; padding: clamp(24px, 5vw, 36px); }
   .study .badge { width: 52px; height: 52px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; }
   .study .badge svg { width: 26px; height: 26px; stroke: var(--ink); fill: none; stroke-width: 1.6; }
-  .study div { display: flex; flex-direction: column; gap: 6px; }
+  .study div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .creds { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; }
+  .creds li { padding-block: 10px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; font-size: .95rem; }
+  .creds li b { font-weight: 600; }
+  .creds li span { color: var(--ink-soft); font-size: .88rem; }
 
   /* Off the clock infographic */
   .info { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
@@ -412,6 +418,7 @@
       <div><p class="eyebrow">What I care about most</p><h3>Growth is <em>the whole point.</em></h3></div>
       <ul>
         <li>Development plans built around what each person wants</li>
+        <li>Mentoring researchers and designers, as part of the day job</li>
         <li>Stretch work, with someone in your corner while you do it</li>
         <li>Regular, honest talks about progress</li>
         <li>Wins celebrated loudly. Misses learned from, without blame.</li>
@@ -468,7 +475,7 @@
     <div class="head">
       <p class="eyebrow">Work with me</p>
       <h2>What I bring <em>to a team.</em></h2>
-      <p class="soft">Lead-level research in financial services. A strategic head. And a way of working that gets stakeholders to listen, then act.</p>
+      <p class="soft">Over ten years of research, most of it in fintech and banking. A strategic head. And a way of working that gets senior stakeholders to listen, then act.</p>
     </div>
     <div class="bring">
       <div style="background:var(--p-blue)">
@@ -515,18 +522,26 @@
     <div class="head" style="margin-top:56px;margin-bottom:8px">
       <p class="eyebrow">Experience</p>
       <h3>Mostly money, <em>always people.</em></h3>
+      <p class="soft">Started in Brazil in 2012. Still curious.</p>
     </div>
     <ol class="path">
-      <li><span class="org">Lloyds Banking Group<span class="role">Lead Design Researcher</span></span><span class="when">Now</span></li>
-      <li><span class="org">PensionBee</span><span class="when">Previously</span></li>
-      <li><span class="org">Clara Technologies</span><span class="when">Previously</span></li>
+      <li><span class="org">Lloyds Banking Group<span class="role">Lead Design Researcher. Strategic research across complex financial products, working with senior stakeholders. I also mentor researchers and designers.</span></span><span class="when">2022 – now</span></li>
+      <li><span class="org">Clara Technologies<span class="role">UX Researcher. Generative research with founders and investors for a global start-up platform, and the archetypes that kept teams aligned.</span></span><span class="when">2021 – 2022</span></li>
+      <li><span class="org">PensionBee<span class="role">UX Researcher, after a year as Customer Success Manager. I wrote a monthly customer behaviour report to keep cross-functional teams close to what customers were doing.</span></span><span class="when">2019 – 2021</span></li>
+      <li><span class="org">Inglês 200h<span class="role">UX Researcher and Designer for an online learning platform with over 20,000 students.</span></span><span class="when">2015 – 2016</span></li>
+      <li><span class="org">UOL and Mercedes Sanchez<span class="role">Where it started: research internships in Brazil, including client work for Booking.com.</span></span><span class="when">2012 – 2014</span></li>
     </ol>
     <div class="study">
       <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></span>
       <div>
         <p class="eyebrow">Education</p>
-        <h3>Master's degree, HEC Paris</h3>
+        <h3>MSc Innovation and Entrepreneurship, HEC Paris</h3>
         <p class="soft">Finished in December 2026, alongside a full-time job and a toddler. Coffee deserves an honorary degree.</p>
+        <ul class="creds">
+          <li><b>BA Digital Design</b><span>Centro Universitário SENAC, 2014</span></li>
+          <li><b>Executive Leadership for Global Business and Politics</b><span>Yale School of Management, 2024</span></li>
+          <li><b>Creativity, Problem Solving and Design Thinking</b><span>University of Cambridge Online, 2024</span></li>
+        </ul>
       </div>
     </div>
     <div class="section-cta">
