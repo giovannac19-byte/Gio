@@ -103,7 +103,10 @@
   .hero { gap: 28px; }
   .hero .lede { font-size: clamp(1.15rem, 2.6vw, 1.32rem); line-height: 1.6; max-width: 34ch; }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 56px); align-items: end; }
-  .hero-side { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; min-width: 0; }
+  .hero-side { display: flex; flex-direction: column; min-width: 0; }
+  .now.profile { padding: 10px 10px 24px; gap: 16px; }
+  .now.profile .eyebrow, .now.profile ul { padding-inline: 16px; }
+  .profile-photo { width: 100%; height: auto; min-height: 0; flex: none; aspect-ratio: 720 / 446; object-fit: cover; object-position: 50% 40%; border-radius: 16px; display: block; }
   .avatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 4px solid var(--bg); box-shadow: 0 0 0 3px var(--m-lilac); }
   .hero-main { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
   .now { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 24px 26px; display: flex; flex-direction: column; gap: 14px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
@@ -169,6 +172,23 @@
   .skills p { color: var(--ink-soft); font-size: .97rem; }
   .talk h3 { font-size: 1.2rem; }
   .past .wink { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; color: var(--ink); }
+
+  /* Research playback */
+  .report { background: var(--surface); border: 1px dashed var(--line); border-radius: 22px; padding: clamp(22px, 4vw, 34px); display: flex; flex-direction: column; gap: 22px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .report-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; font-size: .85rem; color: var(--ink-soft); border-bottom: 1px solid var(--line); padding-bottom: 14px; font-variant-numeric: tabular-nums; }
+  .report-top b { color: var(--ink); font-weight: 600; }
+  .report-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px 44px; }
+  .report .k { font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 10px; }
+  .pb-bars { display: flex; flex-direction: column; gap: 10px; }
+  .pb-row { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) 3.6em; align-items: center; gap: 10px; font-size: .88rem; }
+  .pb-track { display: block; height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
+  .pb-fill { display: block; height: 100%; border-radius: 5px; transition: width .8s cubic-bezier(.2,.7,.2,1); }
+  .pb-row .s { text-align: right; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .report-findings { display: flex; flex-direction: column; gap: 18px; }
+  .report-findings .k { margin-bottom: 4px; }
+  .report-findings .insight { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.3; }
+  .report-findings a { font-weight: 600; }
+  .report-note { font-size: .8rem; color: var(--ink-soft); }
 
   /* Speaking */
   .talks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
@@ -352,6 +372,7 @@
     body { font-size: 1rem; }
     .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
     .past { grid-template-columns: minmax(0, 1fr) !important; }
+    .report-body { grid-template-columns: minmax(0, 1fr); }
     .crowd-body, .principles, .bring, .flow, .talks, .routes, .applies ul, .growth, .lenses, .room, .past { grid-template-columns: minmax(0, 1fr); }
     .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .flow { gap: 30px; }
@@ -367,7 +388,7 @@
     .head { margin-bottom: 24px; }
     .hero nav { gap: 8px; letter-spacing: .04em; }
     .hero-grid { grid-template-columns: minmax(0, 1fr); }
-    .avatar { width: 96px; height: 96px; }
+    .hero-side { max-width: 380px; }
     .hero .lede { max-width: 40ch; }
     .hero nav a { border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; background: var(--surface); }
     .path li { padding-block: 20px; }
@@ -408,8 +429,8 @@
         <div class="ctas load d4"><a class="btn solid" href="#speaking">Book me to speak</a><a class="btn ghost" href="#work">Work with me</a></div>
       </div>
       <div class="hero-side load d3">
-        <img class="avatar" src="gio-avatar.jpg" width="320" height="320" alt="Portrait of Gio Ferreira, smiling, in glasses and a polka-dot shirt">
-      <aside class="now" aria-label="Right now">
+      <aside class="now profile" aria-label="Right now">
+          <img class="profile-photo" src="gio-card.jpg" width="720" height="446" alt="Portrait of Gio Ferreira, smiling, in glasses and a polka-dot shirt">
           <p class="eyebrow">Right now</p>
           <ul>
             <li><i style="background:var(--m-blue)"></i>Lead Design Researcher at Lloyds Banking Group</li>
@@ -634,6 +655,32 @@
   </section>
 
 
+  <section id="playback" aria-labelledby="playback-title">
+    <div class="head">
+      <p class="eyebrow">One last thing</p>
+      <h2 id="playback-title">You've been a participant <em>this whole time.</em></h2>
+      <p class="soft">Here's your session, played back the way I'd play back research.</p>
+    </div>
+    <div class="report">
+      <div class="report-top">
+        <span><b>Participant #you</b> · Session report</span>
+        <span id="pb-time">Time on site: 0s</span>
+      </div>
+      <div class="report-body">
+        <div class="report-chart">
+          <p class="k">Where your attention went</p>
+          <div id="pb-bars" class="pb-bars"></div>
+        </div>
+        <div class="report-findings">
+          <div><p class="k">Observation</p><p id="pb-obs">Still collecting. Keep scrolling.</p></div>
+          <div><p class="k">Insight</p><p id="pb-insight" class="insight">Too early to say. Like most research.</p></div>
+          <div><p class="k">What I'd do about it</p><p id="pb-action">Read on.</p></div>
+        </div>
+      </div>
+      <p class="report-note">This runs only in your browser. Nothing is saved or sent anywhere.</p>
+    </div>
+  </section>
+
   <section class="contact" id="contact">
     <div class="head">
       <p class="eyebrow">Get in touch</p>
@@ -789,10 +836,63 @@
     links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) secIo.observe(t); });
   }
 
+  // Research playback: counts seconds each section is on screen, all in memory
+  (function () {
+    const names = { what: 'What I do', believe: 'What I believe', lead: 'How I lead', work: 'Work with me', off: 'Off the clock', speaking: 'Speaking' };
+    const colours = { what: '--m-blue', believe: '--m-lilac', lead: '--m-sage', work: '--m-butter', off: '--m-peach', speaking: '--m-blue' };
+    const secs = {}; const onScreen = new Set(); const t0 = Date.now();
+    Object.keys(names).forEach(id => { secs[id] = 0; });
+    if (!('IntersectionObserver' in window)) return;
+    const watch = new IntersectionObserver(es => es.forEach(e => {
+      if (e.intersectionRatio >= 0.3 || (e.isIntersecting && e.intersectionRect.height > innerHeight * 0.5)) onScreen.add(e.target.id); else onScreen.delete(e.target.id);
+    }), { threshold: [0, 0.3, 0.6] });
+    Object.keys(names).forEach(id => { const el = document.getElementById(id); if (el) watch.observe(el); });
+    setInterval(() => { if (document.visibilityState === 'visible') onScreen.forEach(id => { secs[id] += 0.5; }); }, 500);
+
+    const fmt = n => { n = Math.round(n); return n < 60 ? n + 's' : Math.floor(n / 60) + 'm ' + String(n % 60).padStart(2, '0') + 's'; };
+    const bars = document.getElementById('pb-bars');
+    Object.keys(names).forEach(id => {
+      const row = document.createElement('div'); row.className = 'pb-row';
+      row.innerHTML = '<span>' + names[id] + '</span><span class="pb-track"><span class="pb-fill" id="pbf-' + id + '" style="width:0;background:var(' + colours[id] + ')"></span></span><span class="s" id="pbs-' + id + '">0s</span>';
+      bars.appendChild(row);
+    });
+    const link = (href, text) => '<a href="' + href + '">' + text + '</a>';
+
+    function render() {
+      const total = (Date.now() - t0) / 1000;
+      document.getElementById('pb-time').textContent = 'Time on site: ' + fmt(total);
+      const ids = Object.keys(names), max = Math.max(1, ...ids.map(i => secs[i]));
+      ids.forEach(i => { document.getElementById('pbf-' + i).style.width = (secs[i] / max * 100) + '%'; document.getElementById('pbs-' + i).textContent = fmt(secs[i]); });
+      const sorted = ids.slice().sort((a, b) => secs[b] - secs[a]);
+      const top = sorted[0], low = sorted.filter(i => secs[i] < 3);
+      const metCount = typeof met !== 'undefined' ? met.size : 1;
+
+      let obs = 'You spent longest on ' + names[top] + ' (' + fmt(secs[top]) + ').';
+      if (low.length) obs += ' You barely looked at ' + low.slice(0, 2).map(i => names[i]).join(' or ') + '.';
+      obs += metCount > 1 ? ' You met ' + metCount + ' of the 11 people in the crowd.' : ' You met nobody in the crowd. They noticed.';
+      document.getElementById('pb-obs').textContent = obs;
+
+      let insight, action;
+      if (total < 45) { insight = 'A speed-reader. You want the headline, not the methodology.'; action = 'Fair enough. Here it is: ' + link('#contact', "let's talk") + '.'; }
+      else if (top === 'speaking' || metCount >= 6) { insight = metCount >= 6 ? "You like evidence more than adjectives. You'd enjoy my talks." : "You're scouting a speaker. Good instinct."; action = link('mailto:giovannacferreira@icloud.com?subject=Speaking%20enquiry', 'Send a speaking enquiry') + ' and tell me about your audience.'; }
+      else if (top === 'work' || top === 'lead') { insight = "You're working out what I'd be like on a team. Exactly the right question."; action = link('mailto:giovannacferreira@icloud.com?subject=Let%27s%20talk', 'Start a conversation') + '. I promise the real thing has more jokes.'; }
+      else if (top === 'off') { insight = 'You came for the work and stayed for the charts. Classic participant behaviour.'; action = 'Go back to ' + link('#work', 'the work bit') + ' for balance, then say hi.'; }
+      else { insight = 'You care how things work, not just what they look like.'; action = link('#crowd', 'Try the crowd') + ', then ' + link('#contact', 'get in touch') + '.'; }
+      if (metCount <= 1 && total >= 45) action += ' And maybe ' + link('#crowd', 'meet the crowd') + '. They are lovely, mostly.';
+      document.getElementById('pb-insight').textContent = insight;
+      document.getElementById('pb-action').innerHTML = action;
+    }
+    let timer = null;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { render(); timer = timer || setInterval(render, 2000); }
+      else { clearInterval(timer); timer = null; }
+    }).observe(document.getElementById('playback'));
+  })();
+
   // Reveal sections as people scroll
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if ('IntersectionObserver' in window && !reduce) {
-    const groups = ['.skills > div', '.thesis > *', '.room', '.past > div', 'section .head', '.crowd-body', '.step', '.value', '.growth', '.applies li', '.talk', '.formats', '.section-cta', '.principles > div', '.bring > div', '.path li', '.study', '.info .tile', '.route', '.ways', 'footer'];
+    const groups = ['.skills > div', '.report', '.thesis > *', '.room', '.past > div', 'section .head', '.crowd-body', '.step', '.value', '.growth', '.applies li', '.talk', '.formats', '.section-cta', '.principles > div', '.bring > div', '.path li', '.study', '.info .tile', '.route', '.ways', 'footer'];
     const targets = [];
     groups.forEach(sel => document.querySelectorAll(sel).forEach((el, i) => {
       el.classList.add('sr');
