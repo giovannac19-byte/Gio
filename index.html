@@ -102,13 +102,15 @@
   /* Hero */
   .hero { gap: 28px; }
   .hero .lede { font-size: clamp(1.15rem, 2.6vw, 1.32rem); line-height: 1.6; max-width: 34ch; }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 56px); align-items: end; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 56px); align-items: stretch; }
   .hero-side { display: flex; flex-direction: column; min-width: 0; }
   .now.profile { padding: 10px 10px 24px; gap: 16px; }
   .now.profile .eyebrow, .now.profile ul { padding-inline: 16px; }
   .profile-photo { width: 100%; height: auto; min-height: 0; flex: none; aspect-ratio: 720 / 446; object-fit: cover; object-position: 50% 40%; border-radius: 16px; display: block; }
   .avatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 4px solid var(--bg); box-shadow: 0 0 0 3px var(--m-lilac); }
-  .hero-main { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+  .hero-main { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-width: 0; padding-top: 11px; }
+  .hero-copy { display: flex; flex-direction: column; gap: 24px; }
+  .hero-copy h1 { margin-top: -0.17em; }
   .now { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 24px 26px; display: flex; flex-direction: column; gap: 14px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   .now ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
   .now li { display: flex; gap: 12px; align-items: baseline; font-size: .98rem; line-height: 1.45; }
@@ -433,8 +435,10 @@
     <p class="eyebrow load">Lead design researcher · Speaker</p>
     <div class="hero-grid">
       <div class="hero-main">
+        <div class="hero-copy">
         <h1 class="load d2">Hi, I'm <em>Gio.</em></h1>
         <p class="lede load d3">Most organisations know what their customers do. Far fewer know why. I close that gap, and I build the teams that act on it.</p>
+        </div>
         <div class="ctas load d4"><a class="btn solid" href="#speaking">Book me to speak</a><a class="btn ghost" href="#work">Work with me</a></div>
       </div>
       <div class="hero-side load d3">
