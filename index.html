@@ -102,7 +102,8 @@
   /* Hero */
   .hero { gap: 28px; }
   .hero .lede { font-size: clamp(1.15rem, 2.6vw, 1.32rem); line-height: 1.6; max-width: 34ch; }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 56px); align-items: center; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 56px); align-items: end; }
+  .hero-side { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; min-width: 0; }
   .avatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 4px solid var(--bg); box-shadow: 0 0 0 3px var(--m-lilac); }
   .hero-main { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
   .now { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 24px 26px; display: flex; flex-direction: column; gap: 14px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
@@ -214,6 +215,7 @@
   /* Crowd */
   .crowd { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); padding: clamp(28px, 6vw, 56px); }
   .crowd .head { margin-bottom: 32px; }
+  #speaking .crowd { margin-top: 28px; }
   .crowd-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 56px); align-items: center; }
   .dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: clamp(7px, 1.5vw, 11px); max-width: 320px; width: 100%; }
   .dots button { aspect-ratio: 1; width: 100%; border: 0; padding: 0; border-radius: 50%; cursor: pointer; transition: transform .25s cubic-bezier(.2,.7,.2,1); }
@@ -365,7 +367,7 @@
     .head { margin-bottom: 24px; }
     .hero nav { gap: 8px; letter-spacing: .04em; }
     .hero-grid { grid-template-columns: minmax(0, 1fr); }
-    .avatar { width: 92px; height: 92px; }
+    .avatar { width: 96px; height: 96px; }
     .hero .lede { max-width: 40ch; }
     .hero nav a { border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; background: var(--surface); }
     .path li { padding-block: 20px; }
@@ -401,20 +403,22 @@
     <p class="eyebrow load">Lead design researcher · Speaker</p>
     <div class="hero-grid">
       <div class="hero-main">
-        <img class="avatar load d2" src="gio-avatar.jpg" width="320" height="320" alt="Portrait of Gio Ferreira, smiling, in glasses and a polka-dot shirt">
         <h1 class="load d2">Hi, I'm <em>Gio.</em></h1>
         <p class="lede load d3">I help organisations make better decisions by understanding how people really behave. Then I build teams that act on it.</p>
         <div class="ctas load d4"><a class="btn solid" href="#speaking">Book me to speak</a><a class="btn ghost" href="#work">Work with me</a></div>
       </div>
-      <aside class="now load d4" aria-label="Right now">
-        <p class="eyebrow">Right now</p>
-        <ul>
-          <li><i style="background:var(--m-blue)"></i>Lead Design Researcher at Lloyds Banking Group</li>
-          <li><i style="background:var(--m-lilac)"></i>Freshly graduated from HEC Paris</li>
-          <li><i style="background:var(--m-peach)"></i>Raising a very opinionated three-year-old</li>
-          <li><i style="background:var(--m-butter)"></i>Stuck on a puzzle game, happily</li>
-        </ul>
-      </aside>
+      <div class="hero-side load d3">
+        <img class="avatar" src="gio-avatar.jpg" width="320" height="320" alt="Portrait of Gio Ferreira, smiling, in glasses and a polka-dot shirt">
+      <aside class="now" aria-label="Right now">
+          <p class="eyebrow">Right now</p>
+          <ul>
+            <li><i style="background:var(--m-blue)"></i>Lead Design Researcher at Lloyds Banking Group</li>
+            <li><i style="background:var(--m-lilac)"></i>Freshly graduated from HEC Paris</li>
+            <li><i style="background:var(--m-peach)"></i>Raising a very opinionated three-year-old</li>
+            <li><i style="background:var(--m-butter)"></i>Stuck on a puzzle game, happily</li>
+          </ul>
+        </aside>
+      </div>
     </div>
     <nav class="load d4" aria-label="Sections">
       <a href="#what">What I do</a><a href="#believe">What I believe</a><a href="#lead">How I lead</a><a href="#work">Work with me</a><a href="#off">Off the clock</a><a href="#speaking">Speaking</a><a href="#contact">Get in touch</a>
@@ -592,11 +596,32 @@
     </div>
     <p class="eyebrow talks-label">Talks I'd love to give</p>
     <div class="talks">
-      <div class="talk"><span class="bar-top" style="background:var(--m-blue)"></span><h3>Every chart is a crowd</h3><p>Finding the people hiding in your dashboard.</p></div>
+      <div class="talk"><span class="bar-top" style="background:var(--m-blue)"></span><h3>Every chart is a crowd</h3><p>Finding the people hiding in your dashboard. <a href="#crowd">Try a bit of it below</a>.</p></div>
       <div class="talk"><span class="bar-top" style="background:var(--m-sage)"></span><h3>Behaviour is the strategy</h3><p>Why understanding people beats shipping features.</p></div>
       <div class="talk"><span class="bar-top" style="background:var(--m-peach)"></span><h3>Funny and taken seriously</h3><p>Presenting insight so it sticks.</p></div>
       <div class="talk"><span class="bar-top" style="background:var(--m-lilac)"></span><h3>Reading the room</h3><p>What pauses and body language tell you.</p></div>
     </div>
+    <div class="crowd" id="crowd" role="region" aria-labelledby="crowd-title">
+      <div class="head">
+        <p class="eyebrow">Try a talk · Every chart is a crowd</p>
+        <h2 id="crowd-title">Here are 100 users. <em>Pick one.</em></h2>
+        <p class="soft">Dashboards turn people into percentages. I turn them back. Each dot is one person: tap one to meet them, see how common that behaviour is in the UK (the ringed dots show the real share), and what I'd do about it.</p>
+      </div>
+      <div class="crowd-body">
+        <div class="dots" id="dots" role="group" aria-label="One hundred research participants. Use the arrow keys to move between them."></div>
+        <div class="reveal" aria-live="polite">
+          <span class="who" id="who">Participant #27</span>
+          <p class="story" id="story">Told us they read the terms and conditions. They did not. We love them anyway.</p>
+          <div class="stat">
+            <span class="count" id="count"><span>35%</span> of UK adults accept terms and conditions anyway, even though 39% worry about being caught out by the small print.</span>
+            <span class="src" id="src">Source: <a href="https://www.ispreview.co.uk/index.php/2023/09/giffgaff-survey-finds-half-of-brits-unlikely-to-read-tcs.html" target="_blank" rel="noopener">giffgaff and Atomik Research, 2023<span class="vh"> (opens in a new tab)</span></a></span>
+            <span class="method" id="method"><b>How I'd research it:</b> usability testing.</span>
+            <span class="method" id="so"><b>What I'd do about it:</b> Pull the two or three terms that really matter out of the small print and show them before the button.</span>
+          </div>
+          <span class="tally" id="tally">You've met <strong>1</strong> of 11 different people. Keep going.</span>
+        </div>
+      </div>
+      </div>
     <div class="formats">
       <span class="k">Formats</span>
       <ul class="tags"><li>Keynote</li><li>Panel</li><li>Workshop</li><li>Podcast</li><li>Internal team talk</li></ul>
@@ -608,27 +633,6 @@
     <p class="aside-note">I speak in a personal capacity. My views are my own.</p>
   </section>
 
-  <section class="crowd" id="crowd" aria-labelledby="crowd-title">
-    <div class="head">
-      <p class="eyebrow">A taste of a talk · Every chart is a crowd</p>
-      <h2 id="crowd-title">Here are 100 users. <em>Pick one.</em></h2>
-      <p class="soft">Dashboards turn people into percentages. I turn them back. Each dot is one person: tap one to meet them, see how common that behaviour is in the UK (the ringed dots show the real share), and what I'd do about it.</p>
-    </div>
-    <div class="crowd-body">
-      <div class="dots" id="dots" role="group" aria-label="One hundred research participants. Use the arrow keys to move between them."></div>
-      <div class="reveal" aria-live="polite">
-        <span class="who" id="who">Participant #27</span>
-        <p class="story" id="story">Told us they read the terms and conditions. They did not. We love them anyway.</p>
-        <div class="stat">
-          <span class="count" id="count"><span>35%</span> of UK adults accept terms and conditions anyway, even though 39% worry about being caught out by the small print.</span>
-          <span class="src" id="src">Source: <a href="https://www.ispreview.co.uk/index.php/2023/09/giffgaff-survey-finds-half-of-brits-unlikely-to-read-tcs.html" target="_blank" rel="noopener">giffgaff and Atomik Research, 2023<span class="vh"> (opens in a new tab)</span></a></span>
-          <span class="method" id="method"><b>How I'd research it:</b> usability testing.</span>
-          <span class="method" id="so"><b>What I'd do about it:</b> Pull the two or three terms that really matter out of the small print and show them before the button.</span>
-        </div>
-        <span class="tally" id="tally">You've met <strong>1</strong> of 11 different people. Keep going.</span>
-      </div>
-    </div>
-  </section>
 
   <section class="contact" id="contact">
     <div class="head">
