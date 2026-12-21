@@ -103,10 +103,7 @@
   .hero { gap: 28px; }
   .hero .lede { font-size: clamp(1.15rem, 2.6vw, 1.32rem); line-height: 1.6; max-width: 34ch; }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 56px); align-items: center; }
-  .hero-side { position: relative; display: flex; flex-direction: column; min-width: 0; }
-  .portrait { margin: 0; border-radius: 26px; overflow: hidden; aspect-ratio: 4 / 5; max-width: 100%; box-shadow: 14px 14px 0 var(--m-lilac); }
-  .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; filter: contrast(1.02); }
-  .hero-side .now { margin: -56px -12px 0 28px; position: relative; }
+  .avatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 4px solid var(--bg); box-shadow: 0 0 0 3px var(--m-lilac); }
   .hero-main { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
   .now { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 24px 26px; display: flex; flex-direction: column; gap: 14px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   .now ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
@@ -162,6 +159,7 @@
   .past .also { border-radius: 22px; padding: clamp(24px, 4vw, 34px); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
   .past .also ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
   .talks-label { margin: 8px 0 16px; }
+  .past .wink { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; color: var(--ink); }
 
   /* Speaking */
   .talks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
@@ -356,8 +354,7 @@
     .head { margin-bottom: 24px; }
     .hero nav { gap: 8px; letter-spacing: .04em; }
     .hero-grid { grid-template-columns: minmax(0, 1fr); }
-    .hero-side { max-width: 340px; }
-    .hero-side .now { margin: -48px 0 0 20px; }
+    .avatar { width: 92px; height: 92px; }
     .hero .lede { max-width: 40ch; }
     .hero nav a { border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; background: var(--surface); }
     .path li { padding-block: 20px; }
@@ -393,13 +390,12 @@
     <p class="eyebrow load">Lead design researcher · Speaker</p>
     <div class="hero-grid">
       <div class="hero-main">
+        <img class="avatar load d2" src="gio-avatar.jpg" width="320" height="320" alt="Portrait of Gio Ferreira, smiling, in glasses and a polka-dot shirt">
         <h1 class="load d2">Hi, I'm <em>Gio.</em></h1>
         <p class="lede load d3">I help organisations make better decisions by understanding how people really behave. Then I build teams that act on it.</p>
         <div class="ctas load d4"><a class="btn solid" href="#speaking">Book me to speak</a><a class="btn ghost" href="#work">Work with me</a></div>
       </div>
-      <div class="hero-side load d3">
-      <figure class="portrait"><img src="gio.jpg" width="720" height="960" alt="Portrait of Gio Ferreira, smiling, in glasses and a polka-dot shirt"></figure>
-      <aside class="now" aria-label="Right now">
+      <aside class="now load d4" aria-label="Right now">
         <p class="eyebrow">Right now</p>
         <ul>
           <li><i style="background:var(--m-blue)"></i>Lead Design Researcher at Lloyds Banking Group</li>
@@ -408,7 +404,6 @@
           <li><i style="background:var(--m-butter)"></i>Stuck on a puzzle game, happily</li>
         </ul>
       </aside>
-      </div>
     </div>
     <nav class="load d4" aria-label="Sections">
       <a href="#what">What I do</a><a href="#believe">What I believe</a><a href="#lead">How I lead</a><a href="#work">Work with me</a><a href="#off">Off the clock</a><a href="#speaking">Speaking</a><a href="#contact">Get in touch</a>
@@ -639,7 +634,8 @@
       <div class="feature">
         <span class="k">Internal talk · My favourite so far</span>
         <h3>Get in, loser. <em>Let's talk about research.</em></h3>
-        <p>A Mean Girls themed talk on why research matters and how to do it well. On Wednesdays we test with real users.</p>
+        <p>A Mean Girls themed talk on what innovation really means for design research. Lots of real examples, one message: don't be afraid to innovate. Stay open-minded, flexible and accountable, and be ready for the changes coming our way.</p>
+        <p class="wink">On Wednesdays, we innovate.</p>
       </div>
       <div class="also">
         <span class="k">Also on the record</span>
