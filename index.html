@@ -102,7 +102,11 @@
   /* Hero */
   .hero { gap: 28px; }
   .hero .lede { font-size: clamp(1.15rem, 2.6vw, 1.32rem); line-height: 1.6; max-width: 34ch; }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 56px); align-items: end; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 56px); align-items: center; }
+  .hero-side { position: relative; display: flex; flex-direction: column; min-width: 0; }
+  .portrait { margin: 0; border-radius: 26px; overflow: hidden; aspect-ratio: 4 / 5; max-width: 100%; box-shadow: 14px 14px 0 var(--m-lilac); }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; filter: contrast(1.02); }
+  .hero-side .now { margin: -56px -12px 0 28px; position: relative; }
   .hero-main { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
   .now { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 24px 26px; display: flex; flex-direction: column; gap: 14px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   .now ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
@@ -141,6 +145,23 @@
   .growth ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
   .growth li { display: flex; gap: 12px; align-items: baseline; }
   .growth li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transform: translateY(-2px); }
+
+  /* In the room */
+  .room { margin-top: 44px; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: 24px 48px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: clamp(24px, 4vw, 36px); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .room-head { display: flex; flex-direction: column; gap: 10px; }
+  .room-head h3 { font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 500; }
+  .room ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .room li { padding-block: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+  .room li:first-child { border-top: 0; padding-top: 0; }
+  .room li b { font-weight: 600; }
+  .room li span { color: var(--ink-soft); font-size: .95rem; }
+  .past { margin-bottom: 28px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px; }
+  .past .feature { border-radius: 22px; padding: clamp(24px, 4vw, 34px); background: var(--p-peach); display: flex; flex-direction: column; gap: 10px; }
+  .past .feature h3 { font-size: clamp(1.5rem, 3.4vw, 2rem); font-weight: 500; line-height: 1.15; }
+  .past .feature .k, .past .also .k { font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); }
+  .past .also { border-radius: 22px; padding: clamp(24px, 4vw, 34px); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+  .past .also ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+  .talks-label { margin: 8px 0 16px; }
 
   /* Speaking */
   .talks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
@@ -320,7 +341,7 @@
   /* Phone */
   @media (max-width: 700px) {
     body { font-size: 1rem; }
-    .crowd-body, .principles, .bring, .flow, .talks, .routes, .applies ul, .growth, .lenses { grid-template-columns: minmax(0, 1fr); }
+    .crowd-body, .principles, .bring, .flow, .talks, .routes, .applies ul, .growth, .lenses, .room, .past { grid-template-columns: minmax(0, 1fr); }
     .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .flow { gap: 30px; }
     .step:not(:last-child)::after { right: auto; left: 50%; top: auto; bottom: -21px; transform: translateX(-50%) rotate(135deg); }
@@ -335,6 +356,8 @@
     .head { margin-bottom: 24px; }
     .hero nav { gap: 8px; letter-spacing: .04em; }
     .hero-grid { grid-template-columns: minmax(0, 1fr); }
+    .hero-side { max-width: 340px; }
+    .hero-side .now { margin: -48px 0 0 20px; }
     .hero .lede { max-width: 40ch; }
     .hero nav a { border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; background: var(--surface); }
     .path li { padding-block: 20px; }
@@ -374,7 +397,9 @@
         <p class="lede load d3">I help organisations make better decisions by understanding how people really behave. Then I build teams that act on it.</p>
         <div class="ctas load d4"><a class="btn solid" href="#speaking">Book me to speak</a><a class="btn ghost" href="#work">Work with me</a></div>
       </div>
-      <aside class="now load d4" aria-label="Right now">
+      <div class="hero-side load d3">
+      <figure class="portrait"><img src="gio.jpg" width="720" height="960" alt="Portrait of Gio Ferreira, smiling, in glasses and a polka-dot shirt"></figure>
+      <aside class="now" aria-label="Right now">
         <p class="eyebrow">Right now</p>
         <ul>
           <li><i style="background:var(--m-blue)"></i>Lead Design Researcher at Lloyds Banking Group</li>
@@ -383,6 +408,7 @@
           <li><i style="background:var(--m-butter)"></i>Stuck on a puzzle game, happily</li>
         </ul>
       </aside>
+      </div>
     </div>
     <nav class="load d4" aria-label="Sections">
       <a href="#what">What I do</a><a href="#believe">What I believe</a><a href="#lead">How I lead</a><a href="#work">Work with me</a><a href="#off">Off the clock</a><a href="#speaking">Speaking</a><a href="#contact">Get in touch</a>
@@ -461,7 +487,7 @@
     <div class="head">
       <p class="eyebrow">Work with me</p>
       <h2>What I bring <em>to a team.</em></h2>
-      <p class="soft">Over ten years of research, most of it in fintech and banking. A strategic head. And a way of working that gets senior stakeholders to listen, then act.</p>
+      <p class="soft">Over ten years of research across banking, fintech, start-ups and agency work. A strategic head. And a way of working that gets senior stakeholders to listen, then act.</p>
     </div>
     <div class="bring">
       <div style="background:var(--p-blue)">
@@ -480,6 +506,20 @@
         <p>Body language. A pause before an answer. I notice it, and I'm usually right about what someone will do next. It looks like magic. It's really years of paying close attention.</p>
       </div>
     </div>
+    <div class="room">
+      <div class="room-head">
+        <p class="eyebrow">In the room</p>
+        <h3>Comfortable with <em>senior audiences.</em></h3>
+        <p class="soft">Most of my work happens in front of people. Leaders, cross-functional teams, clients. That's the part I enjoy most.</p>
+      </div>
+      <ul>
+        <li><b>Workshops and ideation sessions</b><span>I design and run them with senior stakeholders to turn research into shared decisions.</span></li>
+        <li><b>Presenting to leadership</b><span>Complex findings, told as a clear story with a recommendation at the end.</span></li>
+        <li><b>Alignment across disciplines</b><span>Product, design, engineering, risk and the business, pointed at the same problem.</span></li>
+        <li><b>Client and customer relationships</b><span>Agency research for national and global brands, and a year in customer success before that.</span></li>
+      </ul>
+    </div>
+
     <div class="head" style="margin-top:48px;margin-bottom:20px">
       <p class="eyebrow">My strongest areas</p>
     </div>
@@ -507,8 +547,8 @@
     </div>
     <div class="head" style="margin-top:56px;margin-bottom:8px">
       <p class="eyebrow">Experience</p>
-      <h3>Mostly money, <em>always people.</em></h3>
-      <p class="soft">Started in Brazil in 2012. Still curious.</p>
+      <h3>Different sectors, <em>always people.</em></h3>
+      <p class="soft">Banking, pensions, start-ups, online education and agency work for global brands like Booking.com. Started in Brazil in 2012. Still curious.</p>
     </div>
     <ol class="path">
       <li><span class="org">Lloyds Banking Group<span class="role">Lead Design Researcher. Strategic research across complex financial products, working with senior stakeholders. I also mentor researchers and designers.</span></span><span class="when">2022 – now</span></li>
@@ -592,9 +632,25 @@
   <section id="speaking">
     <div class="head">
       <p class="eyebrow">Speaking</p>
-      <h2>Talks people <em>actually remember.</em></h2>
-      <p class="soft">I talk about human behaviour and how decisions really get made. Expect real stories and real data. Usually a few laughs too, because people learn more when they're enjoying it.</p>
+      <h2>Ready for <em>a bigger stage.</em></h2>
+      <p class="soft">I've spent years giving internal talks, running workshops and presenting to senior leaders. Now I want to take it outside. If you're putting together a conference, meetup or podcast, I'd love to be on the line-up.</p>
     </div>
+    <div class="past">
+      <div class="feature">
+        <span class="k">Internal talk · My favourite so far</span>
+        <h3>Get in, loser. <em>Let's talk about research.</em></h3>
+        <p>A Mean Girls themed talk on why research matters and how to do it well. On Wednesdays we test with real users.</p>
+      </div>
+      <div class="also">
+        <span class="k">Also on the record</span>
+        <ul>
+          <li>Workshops and ideation sessions with senior stakeholders</li>
+          <li>Research playbacks to leadership and cross-functional teams</li>
+          <li>A monthly customer behaviour report, presented to cross-functional teams at PensionBee</li>
+        </ul>
+      </div>
+    </div>
+    <p class="eyebrow talks-label">Talks I'd love to give</p>
     <div class="talks">
       <div class="talk"><span class="bar-top" style="background:var(--m-blue)"></span><h3>Every chart is a crowd</h3><p>Your dashboard is hiding people. This talk finds them, and makes the case that the outliers are often the point.</p><span class="for">For product, data and leadership teams</span></div>
       <div class="talk"><span class="bar-top" style="background:var(--m-sage)"></span><h3>Behaviour is the strategy</h3><p>Understanding what people do beats shipping another feature. With real examples of behaviour changing a business decision.</p><span class="for">For strategy, product and design leaders</span></div>
@@ -792,7 +848,7 @@
   // Reveal sections as people scroll
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if ('IntersectionObserver' in window && !reduce) {
-    const groups = ['.thesis > *', 'section .head', '.crowd-body', '.step', '.value', '.growth', '.applies li', '.talk', '.formats', '.section-cta', '.principles > div', '.bring > div', '.path li', '.study', '.info .tile', '.route', '.ways', 'footer'];
+    const groups = ['.thesis > *', '.room', '.past > div', 'section .head', '.crowd-body', '.step', '.value', '.growth', '.applies li', '.talk', '.formats', '.section-cta', '.principles > div', '.bring > div', '.path li', '.study', '.info .tile', '.route', '.ways', 'footer'];
     const targets = [];
     groups.forEach(sel => document.querySelectorAll(sel).forEach((el, i) => {
       el.classList.add('sr');
