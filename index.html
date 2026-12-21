@@ -173,6 +173,15 @@
   .talk h3 { font-size: 1.2rem; }
   .past .wink { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; color: var(--ink); }
 
+  /* Stats + track record */
+  .stats { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .stats > div { border-top: 2px solid var(--accent); padding-top: 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .stats b { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.4rem, 3vw, 1.75rem); line-height: 1.15; }
+  .stats span { color: var(--ink-soft); font-size: .95rem; }
+  .track { margin-top: 40px; display: flex; flex-direction: column; gap: 10px; }
+  .track .orgs { font-family: var(--font-display); font-size: clamp(1.15rem, 2.6vw, 1.4rem); line-height: 1.5; max-width: none; }
+  .track .orgs i { color: var(--accent); font-style: normal; padding-inline: 4px; }
+
   /* Research playback */
   .report { background: var(--surface); border: 1px dashed var(--line); border-radius: 22px; padding: clamp(22px, 4vw, 34px); display: flex; flex-direction: column; gap: 22px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   .report-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; font-size: .85rem; color: var(--ink-soft); border-bottom: 1px solid var(--line); padding-bottom: 14px; font-variant-numeric: tabular-nums; }
@@ -372,7 +381,7 @@
     body { font-size: 1rem; }
     .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
     .past { grid-template-columns: minmax(0, 1fr) !important; }
-    .report-body { grid-template-columns: minmax(0, 1fr); }
+    .report-body, .stats { grid-template-columns: minmax(0, 1fr); }
     .crowd-body, .principles, .bring, .flow, .talks, .routes, .applies ul, .growth, .lenses, .room, .past { grid-template-columns: minmax(0, 1fr); }
     .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .flow { gap: 30px; }
@@ -425,7 +434,7 @@
     <div class="hero-grid">
       <div class="hero-main">
         <h1 class="load d2">Hi, I'm <em>Gio.</em></h1>
-        <p class="lede load d3">I help organisations make better decisions by understanding how people really behave. Then I build teams that act on it.</p>
+        <p class="lede load d3">Most organisations know what their customers do. Far fewer know why. I close that gap, and I build the teams that act on it.</p>
         <div class="ctas load d4"><a class="btn solid" href="#speaking">Book me to speak</a><a class="btn ghost" href="#work">Work with me</a></div>
       </div>
       <div class="hero-side load d3">
@@ -434,9 +443,9 @@
           <p class="eyebrow">Right now</p>
           <ul>
             <li><i style="background:var(--m-blue)"></i>Lead Design Researcher at Lloyds Banking Group</li>
-            <li><i style="background:var(--m-lilac)"></i>Freshly graduated from HEC Paris</li>
-            <li><i style="background:var(--m-peach)"></i>Raising a very opinionated three-year-old</li>
-            <li><i style="background:var(--m-butter)"></i>Stuck on a puzzle game, happily</li>
+            <li><i style="background:var(--m-sage)"></i>Researching B2B mortgage journeys for brokers and intermediaries</li>
+            <li><i style="background:var(--m-peach)"></i>Mentoring through Crisis</li>
+            <li><i style="background:var(--m-lilac)"></i>MSc Innovation and Entrepreneurship, HEC Paris</li>
           </ul>
         </aside>
       </div>
@@ -497,6 +506,7 @@
       <div><p class="eyebrow">What I care about most</p><h3>Growth is <em>the whole point.</em></h3></div>
       <ul>
         <li>Development plans built around each person</li>
+        <li>Mentoring researchers at work, and through Crisis</li>
         <li>Stretch work, with someone in your corner</li>
         <li>Wins celebrated loudly. Misses learned from.</li>
       </ul>
@@ -507,7 +517,7 @@
     <div class="head">
       <p class="eyebrow">Work with me</p>
       <h2>What I bring <em>to a team.</em></h2>
-      <p class="soft">Over ten years of research across banking, fintech, start-ups and agency work.</p>
+      <p class="soft">Strategy, people and research that changes decisions.</p>
     </div>
     <div class="skills">
       <div><span class="chip" style="background:var(--m-blue)"></span><h3>Strategy</h3><p>Linking behaviour to business direction. Including what to stop doing.</p></div>
@@ -517,29 +527,15 @@
       <div><span class="chip" style="background:var(--m-peach)"></span><h3>AI-assisted research</h3><p>Faster synthesis, same rigour.</p></div>
       <div><span class="chip" style="background:var(--m-blue)"></span><h3>Reading people</h3><p>Pauses, body language, what's left unsaid. Almost magic.</p></div>
     </div>
-    <div class="head" style="margin-top:56px;margin-bottom:8px">
-      <p class="eyebrow">Experience</p>
-      <h3>Different sectors, <em>always people.</em></h3>
+    <div class="stats">
+      <div><b>10+ years</b><span>in research, across banking, fintech, start-ups and agencies</span></div>
+      <div><b>Heads of and directors</b><span>are the people I present to and work alongside</span></div>
+      <div><b>Mentor</b><span>to researchers at work, and with the homelessness charity Crisis</span></div>
     </div>
-    <ol class="path">
-      <li><span class="org">Lloyds Banking Group<span class="role">Lead Design Researcher</span></span><span class="when">2022 – now</span></li>
-      <li><span class="org">Clara Technologies<span class="role">Senior UX Researcher</span></span><span class="when">2021 – 2022</span></li>
-      <li><span class="org">PensionBee<span class="role">UX Researcher, previously Customer Success Manager</span></span><span class="when">2019 – 2021</span></li>
-      <li><span class="org">Inglês 200h<span class="role">UX Researcher and Designer</span></span><span class="when">2015 – 2016</span></li>
-      <li><span class="org">UOL and Mercedes Sanchez<span class="role">UX research internships, Brazil</span></span><span class="when">2012 – 2014</span></li>
-    </ol>
-    <div class="study">
-      <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></span>
-      <div>
-        <p class="eyebrow">Education</p>
-        <h3>MSc Innovation and Entrepreneurship, HEC Paris</h3>
-        <p class="soft">Finished in December 2026, alongside a full-time job and a toddler.</p>
-        <ul class="creds">
-          <li><b>BA Digital Design</b><span>Centro Universitário SENAC, 2014</span></li>
-          <li><b>Executive Leadership for Global Business and Politics</b><span>Yale School of Management, 2024</span></li>
-          <li><b>Creativity, Problem Solving and Design Thinking</b><span>University of Cambridge Online, 2024</span></li>
-        </ul>
-      </div>
+    <div class="track">
+      <p class="eyebrow">Track record</p>
+      <p class="orgs">Lloyds Banking Group <i>·</i> Clara Technologies <i>·</i> PensionBee <i>·</i> agency work for Booking.com <i>·</i> MSc, HEC Paris</p>
+      <p class="soft">Currently working on B2B mortgage journeys at one of the UK's largest lenders. Full history on LinkedIn.</p>
     </div>
     <div class="section-cta">
       <a class="btn solid" href="mailto:giovannacferreira@icloud.com?subject=Let%27s%20talk">Start a conversation</a>
@@ -875,7 +871,7 @@
       let insight, action;
       if (total < 45) { insight = 'A speed-reader. You want the headline, not the methodology.'; action = 'Fair enough. Here it is: ' + link('#contact', "let's talk") + '.'; }
       else if (top === 'speaking' || metCount >= 6) { insight = metCount >= 6 ? "You like evidence more than adjectives. You'd enjoy my talks." : "You're scouting a speaker. Good instinct."; action = link('mailto:giovannacferreira@icloud.com?subject=Speaking%20enquiry', 'Send a speaking enquiry') + ' and tell me about your audience.'; }
-      else if (top === 'work' || top === 'lead') { insight = "You're working out what I'd be like on a team. Exactly the right question."; action = link('mailto:giovannacferreira@icloud.com?subject=Let%27s%20talk', 'Start a conversation') + '. I promise the real thing has more jokes.'; }
+      else if (top === 'work' || top === 'lead') { insight = "You're working out what I'd be like on a team. Exactly the right question."; action = link('mailto:giovannacferreira@icloud.com?subject=Let%27s%20talk', 'Start a conversation') + '.'; }
       else if (top === 'off') { insight = 'You came for the work and stayed for the charts. Classic participant behaviour.'; action = 'Go back to ' + link('#work', 'the work bit') + ' for balance, then say hi.'; }
       else { insight = 'You care how things work, not just what they look like.'; action = link('#crowd', 'Try the crowd') + ', then ' + link('#contact', 'get in touch') + '.'; }
       if (metCount <= 1 && total >= 45) action += ' And maybe ' + link('#crowd', 'meet the crowd') + '. They are lovely, mostly.';
@@ -892,7 +888,7 @@
   // Reveal sections as people scroll
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if ('IntersectionObserver' in window && !reduce) {
-    const groups = ['.skills > div', '.report', '.thesis > *', '.room', '.past > div', 'section .head', '.crowd-body', '.step', '.value', '.growth', '.applies li', '.talk', '.formats', '.section-cta', '.principles > div', '.bring > div', '.path li', '.study', '.info .tile', '.route', '.ways', 'footer'];
+    const groups = ['.skills > div', '.report', '.stats > div', '.track', '.thesis > *', '.room', '.past > div', 'section .head', '.crowd-body', '.step', '.value', '.growth', '.applies li', '.talk', '.formats', '.section-cta', '.principles > div', '.bring > div', '.path li', '.study', '.info .tile', '.route', '.ways', 'footer'];
     const targets = [];
     groups.forEach(sel => document.querySelectorAll(sel).forEach((el, i) => {
       el.classList.add('sr');
