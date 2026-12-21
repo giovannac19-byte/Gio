@@ -8,7 +8,7 @@
 <title>Gio Ferreira</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400..700;1,400..700&family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap">
 <style>
   /* Layout: one airy left-aligned column on a cool field with drifting pastel glows; pastels do the colour work, slate ink does the reading. */
   :root {
@@ -436,11 +436,69 @@
   }
 </style>
 
+
+<style>
+  /* Modernista: Brazilian modernist tiles, softened. Cobalt, sand, terracotta and warm white; wide grotesk; flat blocks, no glass. */
+  :root:not(#x) {
+    --bg: #fbfaf7; --surface: #ffffff; --line: #2a2d35; --ink: #23262d; --ink-soft: #4a4d55; --accent: #34509c; --sun: #ecdcb8;
+    --p-blue: #e7ebf5; --p-sage: #f4ead4; --p-butter: #faf4e8; --p-lilac: #eef1f8; --p-peach: #f5e2d8;
+    --m-blue: #34509c; --m-sage: #c96a4b; --m-butter: #2a2d35; --m-lilac: #8197cf; --m-peach: #d7b77a;
+    --bar: #fbfaf7; --venn-a: rgba(201, 106, 75, .32); --venn-b: rgba(52, 80, 156, .28);
+    --t1: #34509c; --t2: #ecdcb8; --t3: #c96a4b; --t4: #fbfaf7; --on-accent: #ffffff; --on-accent-soft: #e7ebf5;
+    --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif; --font-body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) { :root:not(#x):not([data-theme="light"]) {
+    --bg: #151821; --surface: #1e2230; --line: #4a5272; --ink: #f3efe6; --ink-soft: #c9c4b8; --accent: #e7a083; --sun: #d9c69c;
+    --p-blue: #1d2640; --p-sage: #2b2620; --p-butter: #222531; --p-lilac: #1f2538; --p-peach: #2e2220;
+    --m-blue: #8ea4e0; --m-sage: #e7a083; --m-butter: #f3efe6; --m-lilac: #b3c0e6; --m-peach: #d9c69c;
+    --bar: #151821; --venn-a: rgba(231, 160, 131, .30); --venn-b: rgba(142, 164, 224, .30);
+    --t1: #34509c; --t2: #d9c69c; --t3: #c96a4b; --t4: #1e2230; --on-accent: #151821; --on-accent-soft: #2e2a26; color-scheme: dark; } }
+  :root:not(#x)[data-theme="dark"] {
+    --bg: #151821; --surface: #1e2230; --line: #4a5272; --ink: #f3efe6; --ink-soft: #c9c4b8; --accent: #e7a083; --sun: #d9c69c;
+    --p-blue: #1d2640; --p-sage: #2b2620; --p-butter: #222531; --p-lilac: #1f2538; --p-peach: #2e2220;
+    --m-blue: #8ea4e0; --m-sage: #e7a083; --m-butter: #f3efe6; --m-lilac: #b3c0e6; --m-peach: #d9c69c;
+    --bar: #151821; --venn-a: rgba(231, 160, 131, .30); --venn-b: rgba(142, 164, 224, .30);
+    --t1: #34509c; --t2: #d9c69c; --t3: #c96a4b; --t4: #1e2230; --on-accent: #151821; --on-accent-soft: #2e2a26; color-scheme: dark; }
+  body { font-weight: 400; }
+  h1, h2, h3, .beliefs q, .growth h3, .track .orgs, .stats b, .report-findings .insight, .reveal .story, .thesis blockquote, .thesis .lead-line, .topbar .name { font-stretch: 118%; font-weight: 800; letter-spacing: -0.02em; }
+  h1 { font-stretch: 125%; font-weight: 900; }
+  .thesis .lead-line, .beliefs q, .report-findings .insight, .reveal .story { font-weight: 600; font-stretch: 105%; letter-spacing: -0.01em; }
+  h1 em, h2 em, h3 em, blockquote em { font-style: normal; color: var(--accent); }
+  .lava, .swatches { display: none; }
+  .now, .growth, .room, .skills > div, .track, .report, .talk, .beliefs li, .crowd, .step, .value, .route, .stats > div, .tile, .past .feature, .past .also, .study { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border-radius: 0 !important; }
+  .skills > div, .track, .report, .talk, .beliefs li, .crowd, .now { border: 2px solid var(--line) !important; box-shadow: 4px 4px 0 var(--line); }
+  .beliefs li { border-left-width: 2px !important; }
+  .beliefs li span, .report .k { color: var(--ink-soft); }
+  .stats > div { background: var(--accent) !important; color: var(--on-accent); }
+  .stats > div span { color: var(--on-accent-soft); }
+  .pb-track { background: var(--p-blue) !important; }
+  .profile-photo { border-radius: 999px 999px 0 0 !important; background: var(--sun); padding: 14px 14px 0; box-sizing: border-box; aspect-ratio: 4 / 3; }
+  .now.profile { background: var(--sun) !important; color: #23262d; }
+  .now.profile .eyebrow { color: #3d3a33; }
+  .now.profile li i { outline: 2px solid #23262d; }
+  .btn, .ctas .btn { border-radius: 999px; border-width: 2px; font-weight: 700; }
+  .btn.ghost { background: var(--sun); color: #23262d; border-color: var(--sun); }
+  .talk-photo, .portrait { border-radius: 0 !important; }
+  .talk-photo img { border-radius: 0; }
+  .dots button { border-radius: 0; }
+  .dots button:nth-child(3n) { border-radius: 50%; }
+  .dots button:nth-child(4n+1) { border-radius: 0 100% 0 0; }
+  .dots button.met { border-radius: 50%; }
+  .tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); }
+  .tiles span { aspect-ratio: 1; }
+  .tiles span:nth-child(4n+1) { background: radial-gradient(circle at 0 0, var(--t2) 0 70.71%, var(--t1) 70.71%); }
+  .tiles span:nth-child(4n+2) { background: radial-gradient(circle at 100% 100%, var(--t1) 0 70.71%, var(--t4) 70.71%); }
+  .tiles span:nth-child(4n+3) { background: radial-gradient(circle at 100% 0, var(--t4) 0 70.71%, var(--t3) 70.71%); }
+  .tiles span:nth-child(4n) { background: radial-gradient(circle at 0 100%, var(--t3) 0 70.71%, var(--t2) 70.71%); }
+  .tiles span:nth-child(5n) { background: radial-gradient(circle at 50% 0, var(--t1) 0 50%, var(--t2) 50%); }
+  @media (max-width: 700px) { .tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); } .tiles span:nth-child(n+7) { display: none; } }
+</style>
 </head>
 <body>
 <a class="skip" href="#what">Skip to content</a>
 <div class="topbar" id="topbar"><div class="bar-in"><a class="name" href="#top">Gio</a><nav aria-label="Quick links"><a href="#what">What I do</a><a href="#believe">Beliefs</a><a href="#lead">Leadership</a><a href="#work">Work with me</a><a href="#off">Off the clock</a><a href="#speaking">Speaking</a><a href="#contact">Contact</a></nav></div></div>
-<div class="lava" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span><span class="blob b5"></span></div>
+
 
 <main class="page" id="top">
 
@@ -465,6 +523,7 @@
             <li><i style="background:var(--m-blue)"></i>Lead Design Researcher at Lloyds Banking Group</li>
             <li><i style="background:var(--m-sage)"></i>B2B mortgage journeys for brokers</li>
             <li><i style="background:var(--m-peach)"></i>Mentoring through Crisis</li>
+            <li><i style="background:var(--m-lilac)"></i>MSc, HEC Paris</li>
           </ul>
         </aside>
       </div>
@@ -473,6 +532,9 @@
       <a href="#what">What I do</a><a href="#believe">Beliefs</a><a href="#lead">Leadership</a><a href="#work">Work with me</a><a href="#off">Off the clock</a><a href="#speaking">Speaking</a><a href="#contact">Contact</a>
     </nav>
   </header>
+
+
+  <div class="tiles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
   <section id="what">
     <div class="head">
@@ -543,11 +605,11 @@
     </div>
     <div class="skills">
       <div><span class="chip" style="background:var(--m-blue)"></span><h3>Strategy</h3><p>Linking behaviour to business direction. Including what to stop doing.</p></div>
-      <div><span class="chip" style="background:var(--m-sage)"></span><h3>OKRs and performance</h3><p>Goals a team believes in. Feedback with no surprises.</p></div>
+      <div><span class="chip" style="background:var(--m-sage)"></span><h3>Goals and performance</h3><p>OKRs a team believes in. Feedback with no surprises.</p></div>
       <div><span class="chip" style="background:var(--m-butter)"></span><h3>Knowledge into action</h3><p>Insight turned into plans that someone owns.</p></div>
       <div><span class="chip" style="background:var(--m-lilac)"></span><h3>Senior and client audiences</h3><p>Workshops, leadership playbacks and client relationships.</p></div>
       <div><span class="chip" style="background:var(--m-peach)"></span><h3>AI-assisted research</h3><p>Faster synthesis, same rigour.</p></div>
-      <div><span class="chip" style="background:var(--m-blue)"></span><h3>Reading people</h3><p>Pauses, body language, what's left unsaid. Almost magic.</p></div>
+      <div><span class="chip" style="background:var(--m-blue)"></span><h3>Understanding people</h3><p>Pauses, body language, what's left unsaid.</p></div>
     </div>
     <div class="stats">
       <div><b>10+ years</b><span>in research, across banking, fintech, start-ups and agencies</span></div>
@@ -681,6 +743,9 @@
     <p class="aside-note">I speak in a personal capacity. My views are my own.</p>
   </section>
 
+
+
+  <div class="tiles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
   <section id="playback" aria-labelledby="playback-title">
     <div class="head">
