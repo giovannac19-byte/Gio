@@ -104,9 +104,9 @@
   .hero .lede { font-size: clamp(1.15rem, 2.6vw, 1.32rem); line-height: 1.6; max-width: 34ch; }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 56px); align-items: stretch; }
   .hero-side { display: flex; flex-direction: column; min-width: 0; }
-  .now.profile { padding: 10px 10px 24px; gap: 16px; }
+  .now.profile { padding: 10px 10px 22px; gap: 14px; }
   .now.profile .eyebrow, .now.profile ul { padding-inline: 16px; }
-  .profile-photo { width: 100%; height: auto; min-height: 0; flex: none; aspect-ratio: 720 / 446; object-fit: cover; object-position: 50% 40%; border-radius: 16px; display: block; }
+  .profile-photo { width: 100%; height: auto; min-height: 0; flex: none; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 40%; border-radius: 16px; display: block; }
   .avatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 4px solid var(--bg); box-shadow: 0 0 0 3px var(--m-lilac); }
   .hero-main { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(40px, 7vw, 72px); min-width: 0; padding-top: 11px; }
   .hero-copy { display: flex; flex-direction: column; gap: 24px; }
@@ -246,6 +246,11 @@
   .thesis { gap: 24px; }
   .thesis p.soft { font-size: 1.12rem; max-width: 64ch; }
   .thesis .lead-line { font-family: var(--font-display); font-size: clamp(1.3rem, 3vw, 1.6rem); line-height: 1.35; max-width: 40ch; }
+  .beliefs { margin-top: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .beliefs ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .beliefs li { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 18px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .beliefs li span { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
+  .beliefs q { font-family: var(--font-display); font-size: 1.22rem; line-height: 1.35; quotes: none; }
   .lenses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 48px; }
   .lenses > div { border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
   .lenses p:not(.eyebrow) { font-size: 1.05rem; }
@@ -391,7 +396,7 @@
     body { font-size: 1rem; }
     .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .past { grid-template-columns: minmax(0, 1fr) !important; }
-    .report-body, .stats { grid-template-columns: minmax(0, 1fr); }
+    .report-body, .stats, .beliefs ul { grid-template-columns: minmax(0, 1fr); }
     .crowd-body, .principles, .bring, .flow, .talks, .routes, .applies ul, .growth, .lenses, .room, .past { grid-template-columns: minmax(0, 1fr); }
     .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .flow { gap: 30px; }
@@ -405,11 +410,12 @@
     .reveal { min-height: 10em; }
     .study { grid-template-columns: minmax(0, 1fr); margin-top: 36px; }
     .head { margin-bottom: 24px; }
-    .hero nav { flex-wrap: wrap; justify-content: flex-start; white-space: normal; gap: 8px; letter-spacing: .04em; overflow: visible; }
+    .hero nav { justify-content: flex-start; gap: 8px; letter-spacing: .04em; margin-inline: -2px; padding: 2px; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
     .hero-grid { grid-template-columns: minmax(0, 1fr); }
     .hero-side { max-width: 380px; }
     .hero .lede { max-width: 40ch; }
-    .hero nav a { border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; background: var(--surface); }
+    .hero nav a { flex: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; background: var(--surface); }
+    .hero nav a:last-child { margin-right: 32px; }
     .path li { padding-block: 20px; }
     .path .org { font-size: 1.35rem; }
     footer { margin-top: -8px; }
@@ -433,7 +439,7 @@
 </head>
 <body>
 <a class="skip" href="#what">Skip to content</a>
-<div class="topbar" id="topbar"><div class="bar-in"><a class="name" href="#top">Gio</a><nav aria-label="Quick links"><a href="#what">What I do</a><a href="#believe">What I believe</a><a href="#lead">How I lead</a><a href="#work">Work with me</a><a href="#off">Off the clock</a><a href="#speaking">Speaking</a><a href="#contact">Get in touch</a></nav></div></div>
+<div class="topbar" id="topbar"><div class="bar-in"><a class="name" href="#top">Gio</a><nav aria-label="Quick links"><a href="#what">What I do</a><a href="#believe">Beliefs</a><a href="#lead">Leadership</a><a href="#work">Work with me</a><a href="#off">Off the clock</a><a href="#speaking">Speaking</a><a href="#contact">Contact</a></nav></div></div>
 <div class="lava" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span><span class="blob b5"></span></div>
 
 <main class="page" id="top">
@@ -453,19 +459,19 @@
       </div>
       <div class="hero-side load d3">
       <aside class="now profile" aria-label="Right now">
-          <img class="profile-photo" src="gio-card.jpg" width="720" height="446" alt="Portrait of Gio Ferreira, smiling, in glasses and a polka-dot shirt">
+          <img class="profile-photo" src="gio-card.jpg" width="720" height="405" alt="Portrait of Gio Ferreira, smiling, in glasses and a polka-dot shirt">
           <p class="eyebrow">Right now</p>
           <ul>
             <li><i style="background:var(--m-blue)"></i>Lead Design Researcher at Lloyds Banking Group</li>
-            <li><i style="background:var(--m-sage)"></i>Researching B2B mortgage journeys for brokers and intermediaries</li>
+            <li><i style="background:var(--m-sage)"></i>B2B mortgage journeys for brokers</li>
             <li><i style="background:var(--m-peach)"></i>Mentoring through Crisis</li>
-            <li><i style="background:var(--m-lilac)"></i>MSc Innovation and Entrepreneurship, HEC Paris</li>
+            <li><i style="background:var(--m-lilac)"></i>MSc, HEC Paris</li>
           </ul>
         </aside>
       </div>
     </div>
     <nav class="load d4" aria-label="Sections">
-      <a href="#what">What I do</a><a href="#believe">What I believe</a><a href="#lead">How I lead</a><a href="#work">Work with me</a><a href="#off">Off the clock</a><a href="#speaking">Speaking</a><a href="#contact">Get in touch</a>
+      <a href="#what">What I do</a><a href="#believe">Beliefs</a><a href="#lead">Leadership</a><a href="#work">Work with me</a><a href="#off">Off the clock</a><a href="#speaking">Speaking</a><a href="#contact">Contact</a>
     </nav>
   </header>
 
@@ -502,21 +508,24 @@
     <blockquote>Everyone carries a whole <em>world</em> in their head and assumes the rest of us <em>can see it.</em></blockquote>
     <p class="lead-line">Customer or colleague, my job is the same. Make those worlds visible to each other.</p>
     <p class="soft">Whether I'm interviewing a customer or coaching someone on my team, I start from the same place: real curiosity about the gap between what people say and what they do.</p>
+    <div class="beliefs">
+      <p class="eyebrow">Things I'd defend in a meeting</p>
+      <ul>
+        <li style="--c:var(--m-blue)"><span>On research</span><q>Research that doesn't change a decision is an expensive hobby.</q></li>
+        <li style="--c:var(--m-sage)"><span>On archetypes</span><q>An archetype nobody argues with is an archetype nobody uses.</q></li>
+        <li style="--c:var(--m-butter)"><span>On stakeholders</span><q>Stakeholders aren't the obstacle. They're participants who haven't been interviewed yet.</q></li>
+        <li style="--c:var(--m-peach)"><span>On leadership</span><q>Good leadership is reaching the goal together, and making sure everyone grows on the way there.</q></li>
+      </ul>
+    </div>
   </section>
 
   <section id="lead">
     <div class="head">
       <p class="eyebrow">How I lead</p>
-      <h2>Open, honest and kind. <em>Funny is a given.</em></h2>
+      <h2>Open, honest and kind. <em>High standards, delivered kindly.</em></h2>
       <p class="soft">I want people to say what they actually think. And I care where each of them wants to go next.</p>
     </div>
-    <div class="values">
-      <div class="value" style="background:var(--p-blue)"><h3>Open</h3><p>Decisions and the reasons behind them get shared.</p></div>
-      <div class="value" style="background:var(--p-sage)"><h3>Approachable</h3><p>No question is too small.</p></div>
-      <div class="value" style="background:var(--p-butter)"><h3>Honest</h3><p>You'll always know where you stand.</p></div>
-      <div class="value" style="background:var(--p-peach)"><h3>Kind</h3><p>High standards, delivered kindly.</p></div>
-    </div>
-    <div class="growth">
+    <div class="growth" style="margin-top:0">
       <div><p class="eyebrow">What I care about most</p><h3>Growth is <em>the whole point.</em></h3></div>
       <ul>
         <li>Development plans built around each person</li>
@@ -638,7 +647,7 @@
     <div class="talks">
       <div class="talk"><span class="bar-top" style="background:var(--m-blue)"></span><h3>Every chart is a crowd</h3><p>Finding the people hiding in your dashboard. <a href="#crowd">Try a bit of it below</a>.</p></div>
       <div class="talk"><span class="bar-top" style="background:var(--m-sage)"></span><h3>Behaviour is the strategy</h3><p>Why understanding people beats shipping features.</p></div>
-      <div class="talk"><span class="bar-top" style="background:var(--m-peach)"></span><h3>Funny and taken seriously</h3><p>Presenting insight so it sticks.</p></div>
+      <div class="talk"><span class="bar-top" style="background:var(--m-peach)"></span><h3>Engaging and enjoyable</h3><p>Presenting insight so it sticks, and gets acted on.</p></div>
       <div class="talk"><span class="bar-top" style="background:var(--m-lilac)"></span><h3>Reading the room</h3><p>What pauses and body language tell you.</p></div>
     </div>
     <div class="crowd" id="crowd" role="region" aria-labelledby="crowd-title">
@@ -911,7 +920,7 @@
   // Reveal sections as people scroll
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if ('IntersectionObserver' in window && !reduce) {
-    const groups = ['.skills > div', '.report', '.stats > div', '.track', '.thesis > *', '.room', '.past > div', 'section .head', '.crowd-body', '.step', '.value', '.growth', '.applies li', '.talk', '.formats', '.section-cta', '.principles > div', '.bring > div', '.path li', '.study', '.info .tile', '.route', '.ways', 'footer'];
+    const groups = ['.beliefs li', '.skills > div', '.report', '.stats > div', '.track', '.thesis > *', '.room', '.past > div', 'section .head', '.crowd-body', '.step', '.value', '.growth', '.applies li', '.talk', '.formats', '.section-cta', '.principles > div', '.bring > div', '.path li', '.study', '.info .tile', '.route', '.ways', 'footer'];
     const targets = [];
     groups.forEach(sel => document.querySelectorAll(sel).forEach((el, i) => {
       el.classList.add('sr');
