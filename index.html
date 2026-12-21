@@ -19,22 +19,30 @@
     --surface: rgba(255, 255, 255, 0.66);
     --line: rgba(80, 96, 130, 0.16);
     --ink: #2a3040;
-    --ink-soft: #5d6577;
+    --ink-soft: #4f5768;
     --accent: #5866a8;
     --p-blue: #cfe0f1;
     --p-sage: #d4e8d3;
     --p-butter: #f4e9bd;
     --p-lilac: #e3dbf3;
     --p-peach: #f7dbc9;
+    --m-blue: #b9d3ee; --m-sage: #bfe0bd; --m-butter: #f1e2a6; --m-lilac: #d5c9f1; --m-peach: #f5cbb0;
+    --bar: rgba(245, 247, 248, 0.86);
+    --blob-4: #e3dbf3; --blob-5: #f7dbc9;
+    --venn-a: rgba(120, 180, 120, .35); --venn-b: rgba(110, 150, 210, .35);
     --font-display: "Besley", "Clarendon", "Rockwell", Georgia, serif;
     --font-body: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #14171d; --glow-1: #22344a; --glow-2: #23382c; --glow-3: #3a3524;
-      --surface: rgba(32, 37, 48, 0.6); --line: rgba(200, 210, 235, 0.14);
-      --ink: #eef0f5; --ink-soft: #aab1c0; --accent: #aebaf0;
-      --p-blue: #2b3d52; --p-sage: #2c4234; --p-butter: #4a4430; --p-lilac: #3a3452; --p-peach: #4e3a30;
+      --bg: #12141b; --glow-1: #1d2a45; --glow-2: #17332e; --glow-3: #2c2440;
+      --surface: rgba(30, 34, 46, 0.62); --line: rgba(200, 210, 235, 0.13);
+      --ink: #eef0f5; --ink-soft: #b3bacb; --accent: #b4c0f5;
+      --p-blue: rgba(150, 190, 240, 0.13); --p-sage: rgba(150, 215, 170, 0.11); --p-butter: rgba(240, 220, 150, 0.10); --p-lilac: rgba(190, 170, 245, 0.13); --p-peach: rgba(245, 190, 160, 0.10);
+      --m-blue: #9fc1ea; --m-sage: #a6d4b0; --m-butter: #e6d48e; --m-lilac: #bfb0f0; --m-peach: #efb99c;
+      --bar: rgba(18, 20, 27, 0.86);
+      --blob-4: #241f3a; --blob-5: #2e2228;
+      --venn-a: rgba(150, 215, 170, .22); --venn-b: rgba(150, 190, 240, .22);
       color-scheme: dark;
     }
   }
@@ -63,8 +71,8 @@
   .b1 { --t: 26s; width: 38vmax; height: 38vmax; left: -8vmax; top: 55vh; background: var(--glow-1); }
   .b2 { --t: 32s; width: 30vmax; height: 34vmax; right: -6vmax; top: 70vh; background: var(--glow-2); animation-delay: -6s, -12s; }
   .b3 { --t: 22s; width: 22vmax; height: 24vmax; left: 38%; top: 80vh; background: var(--glow-3); animation-delay: -3s, -4s; }
-  .b4 { --t: 36s; width: 26vmax; height: 24vmax; left: 12%; top: 90vh; background: var(--p-lilac); animation-delay: -9s, -20s; }
-  .b5 { --t: 29s; width: 20vmax; height: 22vmax; right: 18%; top: 60vh; background: var(--p-peach); opacity: .7; animation-delay: -12s, -8s; }
+  .b4 { --t: 36s; width: 26vmax; height: 24vmax; left: 12%; top: 90vh; background: var(--blob-4); animation-delay: -9s, -20s; }
+  .b5 { --t: 29s; width: 20vmax; height: 22vmax; right: 18%; top: 60vh; background: var(--blob-5); opacity: .7; animation-delay: -12s, -8s; }
   @keyframes float { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-85vh) rotate(40deg); } }
   @keyframes morph {
     0%   { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
@@ -153,9 +161,26 @@
   .route p { font-size: .97rem; }
   .route a.btn { align-self: flex-start; margin-top: auto; }
 
+  /* Skip link + sticky quick links */
+  html { scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px)); }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .skip { position: fixed; left: 16px; top: calc(12px + env(safe-area-inset-top, 0px)); z-index: 40; background: var(--accent); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-weight: 600; text-decoration: none; transform: translateY(-200%); }
+  .skip:focus { transform: none; }
+  .topbar { position: fixed; inset: 0 0 auto; z-index: 30; padding-top: env(safe-area-inset-top, 0px); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); background: var(--bar); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); transform: translateY(-100%); visibility: hidden; transition: transform .35s ease, visibility .35s; }
+  .topbar.show { transform: none; visibility: visible; }
+  .bar-in { max-width: 800px; margin: 0 auto; height: 54px; display: flex; align-items: center; gap: 22px; }
+  .topbar .name { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; color: var(--ink); text-decoration: none; flex: none; }
+  .topbar nav { display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; min-width: 0; font-size: .74rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+  .topbar nav::-webkit-scrollbar { display: none; }
+  .topbar nav a { color: var(--ink-soft); text-decoration: none; padding-block: 8px; border-bottom: 2px solid transparent; }
+  .topbar nav a:hover, .topbar nav a.active { color: var(--ink); border-color: var(--accent); }
+
   /* Thesis */
   .thesis { gap: 24px; }
   .thesis p.soft { font-size: 1.12rem; max-width: 64ch; }
+  .lenses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 48px; }
+  .lenses > div { border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .lenses p:not(.eyebrow) { font-size: 1.05rem; }
   .thesis blockquote { margin: 0; font-family: var(--font-display); font-weight: 450; font-size: clamp(2.2rem, 7vw, 4.3rem); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
 
   /* Crowd */
@@ -165,7 +190,7 @@
   .dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: clamp(7px, 1.5vw, 11px); max-width: 320px; width: 100%; }
   .dots button { aspect-ratio: 1; width: 100%; border: 0; padding: 0; border-radius: 50%; cursor: pointer; transition: transform .25s cubic-bezier(.2,.7,.2,1); }
   .dots button:hover { transform: scale(1.35); }
-  .dots button.met { background: var(--accent) !important; opacity: .85; }
+  .dots button.met { background: var(--accent) !important; opacity: .9; }
   .dots button.current { transform: scale(1.5); opacity: 1; box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--accent); }
   .reveal { display: flex; flex-direction: column; gap: 16px; min-height: 12em; justify-content: center; }
   .reveal .who { font-size: .75rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
@@ -233,8 +258,8 @@
 
   .venn { position: relative; height: 150px; max-width: 260px; width: 100%; margin: 0 auto; }
   .venn span { position: absolute; top: 0; width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; text-align: center; font-size: .82rem; font-weight: 600; line-height: 1.3; padding: 18px; box-sizing: border-box; }
-  .venn .br { left: 0; background: rgba(120, 180, 120, .35); padding-right: 52px; }
-  .venn .it { right: 0; background: rgba(110, 150, 210, .35); padding-left: 52px; }
+  .venn .br { left: 0; background: var(--venn-a); padding-right: 52px; }
+  .venn .it { right: 0; background: var(--venn-b); padding-left: 52px; }
   .venn .me { left: 50%; transform: translateX(-50%); width: auto; height: auto; top: 50%; margin-top: -12px; padding: 0; font-family: var(--font-display); font-style: italic; font-size: 1.05rem; font-weight: 500; }
 
   .clouds { display: flex; flex-wrap: nowrap; gap: 6px; }
@@ -294,7 +319,7 @@
   /* Phone */
   @media (max-width: 700px) {
     body { font-size: 1rem; }
-    .crowd-body, .principles, .bring, .flow, .talks, .routes, .applies ul, .growth { grid-template-columns: minmax(0, 1fr); }
+    .crowd-body, .principles, .bring, .flow, .talks, .routes, .applies ul, .growth, .lenses { grid-template-columns: minmax(0, 1fr); }
     .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .flow { gap: 30px; }
     .step:not(:last-child)::after { right: auto; left: 50%; top: auto; bottom: -21px; transform: translateX(-50%) rotate(135deg); }
@@ -325,18 +350,22 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .blob, .load, .reveal .story.fresh { animation: none; }
+    .topbar { transition: none; }
+    html { scroll-behavior: auto !important; }
     .dots button, .sr-ready .sr, .bar .fill, .week span, .clouds .on { transition: none; }
   }
 </style>
 
 </head>
 <body>
+<a class="skip" href="#what">Skip to content</a>
+<div class="topbar" id="topbar"><div class="bar-in"><a class="name" href="#top">Gio</a><nav aria-label="Quick links"><a href="#what">What I do</a><a href="#believe">What I believe</a><a href="#lead">How I lead</a><a href="#work">Work with me</a><a href="#off">Off the clock</a><a href="#speaking">Speaking</a><a href="#contact">Get in touch</a></nav></div></div>
 <div class="lava" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span><span class="blob b5"></span></div>
 
-<main class="page">
+<main class="page" id="top">
 
   <header class="hero">
-    <div class="swatches load" aria-hidden="true"><span style="background:var(--p-blue)"></span><span style="background:var(--p-sage)"></span><span style="background:var(--p-butter)"></span><span style="background:var(--p-lilac)"></span><span style="background:var(--p-peach)"></span></div>
+    <div class="swatches load" aria-hidden="true"><span style="background:var(--m-blue)"></span><span style="background:var(--m-sage)"></span><span style="background:var(--m-butter)"></span><span style="background:var(--m-lilac)"></span><span style="background:var(--m-peach)"></span></div>
     <p class="eyebrow load">Lead design researcher · Speaker</p>
     <div class="hero-grid">
       <div class="hero-main">
@@ -347,15 +376,15 @@
       <aside class="now load d4" aria-label="Right now">
         <p class="eyebrow">Right now</p>
         <ul>
-          <li><i style="background:var(--p-blue)"></i>Lead Design Researcher at Lloyds Banking Group</li>
-          <li><i style="background:var(--p-lilac)"></i>Freshly graduated from HEC Paris</li>
-          <li><i style="background:var(--p-peach)"></i>Raising a very opinionated three-year-old</li>
-          <li><i style="background:var(--p-butter)"></i>Stuck on a puzzle game, happily</li>
+          <li><i style="background:var(--m-blue)"></i>Lead Design Researcher at Lloyds Banking Group</li>
+          <li><i style="background:var(--m-lilac)"></i>Freshly graduated from HEC Paris</li>
+          <li><i style="background:var(--m-peach)"></i>Raising a very opinionated three-year-old</li>
+          <li><i style="background:var(--m-butter)"></i>Stuck on a puzzle game, happily</li>
         </ul>
       </aside>
     </div>
     <nav class="load d4" aria-label="Sections">
-      <a href="#what">What I do</a><a href="#lead">How I lead</a><a href="#work">Work with me</a><a href="#off">Off the clock</a><a href="#speaking">Speaking</a><a href="#contact">Get in touch</a>
+      <a href="#what">What I do</a><a href="#believe">What I believe</a><a href="#lead">How I lead</a><a href="#work">Work with me</a><a href="#off">Off the clock</a><a href="#speaking">Speaking</a><a href="#contact">Get in touch</a>
     </nav>
   </header>
 
@@ -375,14 +404,14 @@
       <div class="step" style="background:var(--p-lilac)">
         <span class="n">Step 2 · Interpret</span>
         <h3>Making sense of behaviour</h3>
-        <p>People say one thing and do another. Usually for good reasons. I look at the habits and shortcuts sitting around a decision.</p>
-        <ul class="tags"><li>Biases and heuristics</li><li>Motivations</li><li>Mental models</li></ul>
+        <p>People say one thing and do another. Usually for good reasons. I look at the habits and shortcuts around a decision, then use EAST to make the right choice easier to take.</p>
+        <ul class="tags"><li>Biases and heuristics</li><li>Mental models</li><li>EAST framework</li></ul>
       </div>
       <div class="step" style="background:var(--p-sage)">
         <span class="n">Step 3 · Apply</span>
         <h3>Strategy you can act on</h3>
         <p>I frame the opportunity, tie it to the bigger picture and help leaders ask better questions before they spend the money.</p>
-        <ul class="tags"><li>Opportunity framing</li><li>Proposition strategy</li><li>Prioritisation</li></ul>
+        <ul class="tags"><li>Jobs to be Done</li><li>How Might We</li><li>Impact vs effort</li><li>Opportunity framing</li></ul>
       </div>
     </div>
     <div class="applies">
@@ -396,10 +425,14 @@
     </div>
   </section>
 
-  <section class="thesis">
+  <section class="thesis" id="believe">
     <p class="eyebrow">What I believe</p>
     <blockquote>People are the <em>best</em> and the <em>worst</em> part of this job.</blockquote>
-    <p class="soft">They come up with brilliant ideas. They also cause most of the problems. Everyone walks around with a whole world in their head and assumes the rest of us can see it. Most of my job is making those worlds visible to each other.</p>
+    <div class="lenses">
+      <div><p class="eyebrow">As a researcher</p><p>Customers say one thing and do another. They forget passwords, skip the tour and keep saving for "later". None of that is noise. It's the most useful data I get.</p></div>
+      <div><p class="eyebrow">As a manager</p><p>Teams are people too. Brilliant, anxious, funny, stubborn. Sometimes all before lunch. Knowing how behaviour works makes me a more patient leader, with fewer assumptions and better questions.</p></div>
+    </div>
+    <p class="soft closing">Everyone carries a whole world in their head and assumes the rest of us can see it. Customer or colleague, my job is the same. Make those worlds visible to each other.</p>
   </section>
 
   <section id="lead">
@@ -441,7 +474,7 @@
       <div style="background:var(--p-sage)">
         <div class="vis pestle" aria-hidden="true"><span>P</span><span>E</span><span>S</span><span>T</span><span>L</span><span>E</span></div>
         <h3>Analysis that guides strategy</h3>
-        <p>PESTLE and similar frameworks let me place what users tell us inside the wider economic and regulatory picture. That's how research ends up shaping strategy.</p>
+        <p>PESTLE and SWOT let me place what users tell us inside the wider business and regulatory picture. That's how research ends up shaping strategy.</p>
       </div>
       <div style="background:var(--p-lilac)">
         <div class="vis eye" aria-hidden="true"><svg viewBox="0 0 64 40"><path d="M4 20c8-11 18-15 28-15s20 4 28 15c-8 11-18 15-28 15S12 31 4 20z"/><circle cx="32" cy="20" r="8"/><circle cx="32" cy="20" r="3" class="spark"/><path class="spark" d="M55 3l1.2 3.3L59.5 7.5 56.2 8.7 55 12 53.8 8.7 50.5 7.5 53.8 6.3z"/></svg></div>
@@ -454,22 +487,22 @@
     </div>
     <div class="principles">
       <div>
-        <span class="chip" style="background:var(--p-blue)"></span>
+        <span class="chip" style="background:var(--m-blue)"></span>
         <h3>Strategy</h3>
         <p>I link customer behaviour to business direction and help leaders decide what to do. Also what to stop doing.</p>
       </div>
       <div>
-        <span class="chip" style="background:var(--p-sage)"></span>
+        <span class="chip" style="background:var(--m-sage)"></span>
         <h3>OKRs that mean something</h3>
         <p>Objectives a team understands and believes in, with key results that show whether research and design actually moved anything.</p>
       </div>
       <div>
-        <span class="chip" style="background:var(--p-butter)"></span>
+        <span class="chip" style="background:var(--m-butter)"></span>
         <h3>Performance</h3>
         <p>Clear expectations and honest, frequent feedback. Nobody should be surprised at review time.</p>
       </div>
       <div>
-        <span class="chip" style="background:var(--p-peach)"></span>
+        <span class="chip" style="background:var(--m-peach)"></span>
         <h3>Knowledge into action</h3>
         <p>Insight only counts when it changes a decision. I turn it into plans that someone owns.</p>
       </div>
@@ -501,7 +534,7 @@
     </div>
     <div class="section-cta">
       <a class="btn solid" href="mailto:giovannacferreira@icloud.com?subject=Let%27s%20talk">Start a conversation</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/giovanna-ferreira-5b27a756/" target="_blank" rel="noopener">View LinkedIn</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/giovanna-ferreira-5b27a756/" target="_blank" rel="noopener">View LinkedIn<span class="vh"> (opens in a new tab)</span></a>
     </div>
   </section>
 
@@ -534,14 +567,14 @@
       <div class="tile t-plain span6">
         <span class="k">Where my week goes, roughly</span>
         <div class="week" role="img" aria-label="A rough split of my week: full-time job, a three-year-old, sleep, reading and learning, and a tiny sliver for hobbies">
-          <span style="width:36%;background:var(--p-blue)"></span><span style="width:30%;background:var(--p-peach)"></span><span style="width:16%;background:var(--p-lilac)"></span><span style="width:16%;background:var(--p-sage)"></span><span style="width:2%;background:var(--p-butter)"></span>
+          <span style="width:36%;background:var(--m-blue)"></span><span style="width:30%;background:var(--m-peach)"></span><span style="width:16%;background:var(--m-lilac)"></span><span style="width:16%;background:var(--m-sage)"></span><span style="width:2%;background:var(--m-butter)"></span>
         </div>
         <ul class="legend">
-          <li><i style="background:var(--p-blue)"></i>Full-time job</li>
-          <li><i style="background:var(--p-peach)"></i>My three-year-old daughter</li>
-          <li><i style="background:var(--p-lilac)"></i>Reading and learning (old master's habits)</li>
-          <li><i style="background:var(--p-sage)"></i>Sleep (generously rounded up)</li>
-          <li><i style="background:var(--p-butter)"></i>Hobbies</li>
+          <li><i style="background:var(--m-blue)"></i>Full-time job</li>
+          <li><i style="background:var(--m-peach)"></i>My three-year-old daughter</li>
+          <li><i style="background:var(--m-lilac)"></i>Reading and learning (old master's habits)</li>
+          <li><i style="background:var(--m-sage)"></i>Sleep (generously rounded up)</li>
+          <li><i style="background:var(--m-butter)"></i>Hobbies</li>
         </ul>
       </div>
 
@@ -565,10 +598,10 @@
       <p class="soft">I talk about human behaviour and how decisions really get made. Expect real stories and real data. Usually a few laughs too, because people learn more when they're enjoying it.</p>
     </div>
     <div class="talks">
-      <div class="talk"><span class="bar-top" style="background:var(--p-blue)"></span><h3>Every chart is a crowd</h3><p>Your dashboard is hiding people. This talk finds them, and makes the case that the outliers are often the point.</p><span class="for">For product, data and leadership teams</span></div>
-      <div class="talk"><span class="bar-top" style="background:var(--p-sage)"></span><h3>Behaviour is the strategy</h3><p>Understanding what people do beats shipping another feature. With real examples of behaviour changing a business decision.</p><span class="for">For strategy, product and design leaders</span></div>
-      <div class="talk"><span class="bar-top" style="background:var(--p-peach)"></span><h3>Funny and taken seriously</h3><p>How to present insight so it sticks. And so people look forward to the next playback, for once.</p><span class="for">For researchers, designers and anyone who presents</span></div>
-      <div class="talk"><span class="bar-top" style="background:var(--p-lilac)"></span><h3>Reading the room</h3><p>The pause before an answer. The thing nobody quite says. What they tell you in research, and in any meeting.</p><span class="for">For researchers, managers and client-facing teams</span></div>
+      <div class="talk"><span class="bar-top" style="background:var(--m-blue)"></span><h3>Every chart is a crowd</h3><p>Your dashboard is hiding people. This talk finds them, and makes the case that the outliers are often the point.</p><span class="for">For product, data and leadership teams</span></div>
+      <div class="talk"><span class="bar-top" style="background:var(--m-sage)"></span><h3>Behaviour is the strategy</h3><p>Understanding what people do beats shipping another feature. With real examples of behaviour changing a business decision.</p><span class="for">For strategy, product and design leaders</span></div>
+      <div class="talk"><span class="bar-top" style="background:var(--m-peach)"></span><h3>Funny and taken seriously</h3><p>How to present insight so it sticks. And so people look forward to the next playback, for once.</p><span class="for">For researchers, designers and anyone who presents</span></div>
+      <div class="talk"><span class="bar-top" style="background:var(--m-lilac)"></span><h3>Reading the room</h3><p>The pause before an answer. The thing nobody quite says. What they tell you in research, and in any meeting.</p><span class="for">For researchers, managers and client-facing teams</span></div>
     </div>
     <div class="formats">
       <span class="k">Formats</span>
@@ -588,13 +621,13 @@
       <p class="soft">Dashboards turn people into percentages. I turn them back. Each dot is one person: tap one to meet them, see how common that behaviour is in the UK (the ringed dots show the real share), and what I'd do about it.</p>
     </div>
     <div class="crowd-body">
-      <div class="dots" id="dots" role="group" aria-label="One hundred research participants"></div>
+      <div class="dots" id="dots" role="group" aria-label="One hundred research participants. Use the arrow keys to move between them."></div>
       <div class="reveal" aria-live="polite">
         <span class="who" id="who">Participant #27</span>
         <p class="story" id="story">Told us they read the terms and conditions. They did not. We love them anyway.</p>
         <div class="stat">
           <span class="count" id="count"><span>35%</span> of UK adults accept terms and conditions anyway, even though 39% worry about being caught out by the small print.</span>
-          <span class="src" id="src">Source: <a href="https://www.ispreview.co.uk/index.php/2023/09/giffgaff-survey-finds-half-of-brits-unlikely-to-read-tcs.html" target="_blank" rel="noopener">giffgaff and Atomik Research, 2023</a></span>
+          <span class="src" id="src">Source: <a href="https://www.ispreview.co.uk/index.php/2023/09/giffgaff-survey-finds-half-of-brits-unlikely-to-read-tcs.html" target="_blank" rel="noopener">giffgaff and Atomik Research, 2023<span class="vh"> (opens in a new tab)</span></a></span>
           <span class="method" id="method"><b>How I'd research it:</b> usability testing.</span>
           <span class="method" id="so"><b>What I'd do about it:</b> Pull the two or three terms that really matter out of the small print and show them before the button.</span>
         </div>
@@ -613,18 +646,18 @@
         <p class="eyebrow">Organising an event?</p>
         <h3>Book a talk or workshop</h3>
         <p>Tell me about the event and when it is. I'll get back to you.</p>
-        <a class="btn solid" href="mailto:giovannacferreira@icloud.com?subject=Speaking%20enquiry">Speaking enquiry</a>
+        <a class="btn solid" href="mailto:giovannacferreira@icloud.com?subject=Speaking%20enquiry">Send a speaking enquiry</a>
       </div>
       <div class="route" style="background:var(--p-sage)">
         <p class="eyebrow">Want to work together?</p>
         <h3>Start a conversation</h3>
         <p>Curious about research, behaviour or strategy? I'm always up for a chat. Email me or find me on LinkedIn.</p>
-        <a class="btn solid" href="mailto:giovannacferreira@icloud.com?subject=Let%27s%20talk">Get in touch</a>
+        <a class="btn solid" href="mailto:giovannacferreira@icloud.com?subject=Let%27s%20talk">Start a conversation</a>
       </div>
     </div>
     <div class="ways">
-      <div class="email"><code id="mail">giovannacferreira@icloud.com</code><button class="btn solid" id="copy" type="button">Copy email</button></div>
-      <a class="btn ghost" href="https://www.linkedin.com/in/giovanna-ferreira-5b27a756/" target="_blank" rel="noopener">LinkedIn</a>
+      <div class="email"><code id="mail">giovannacferreira@icloud.com</code><button class="btn solid" id="copy" type="button">Copy email</button><span class="vh" id="copystatus" aria-live="polite"></span></div>
+      <a class="btn ghost" href="https://www.linkedin.com/in/giovanna-ferreira-5b27a756/" target="_blank" rel="noopener">LinkedIn<span class="vh"> (opens in a new tab)</span></a>
     </div>
   </section>
 
@@ -681,7 +714,7 @@
      "usability testing", "Teach a feature at the moment someone needs it. Nobody remembers the tour."]
   ];
   const finale = "They contradicted each other and broke at least one of your assumptions. Welcome to research.";
-  const pastels = ['--p-blue', '--p-sage', '--p-butter', '--p-lilac', '--p-peach'];
+  const pastels = ['--m-blue', '--m-sage', '--m-butter', '--m-lilac', '--m-peach'];
 
   let seed = 1983;
   const rand = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
@@ -710,14 +743,14 @@
   }
 
   function show(i, btn) {
-    if (current) current.classList.remove('current');
-    current = btn; btn.classList.add('current', 'met');
+    if (current) { current.classList.remove('current'); current.setAttribute('aria-pressed', 'false'); current.tabIndex = -1; }
+    current = btn; btn.classList.add('current', 'met'); btn.setAttribute('aria-pressed', 'true'); btn.tabIndex = 0;
     const s = map[i]; met.add(s);
     who.textContent = 'Participant #' + (i + 1);
     const [text, pct, stat, srcLabel, srcUrl, method, soWhat] = stories[s];
     story.textContent = text;
     countEl.innerHTML = '<span>' + pct + '%</span> ' + stat;
-    srcEl.innerHTML = 'Source: <a href="' + srcUrl + '" target="_blank" rel="noopener">' + srcLabel + '</a>';
+    srcEl.innerHTML = 'Source: <a href="' + srcUrl + '" target="_blank" rel="noopener">' + srcLabel + '<span class="vh"> (opens in a new tab)</span></a>';
     methodEl.innerHTML = '<b>How I\'d research it:</b> ' + method + '.';
     soEl.innerHTML = '<b>What I\'d do about it:</b> ' + soWhat;
     ring(pct);
@@ -730,16 +763,38 @@
     const b = document.createElement('button');
     b.type = 'button'; b.id = 'p' + (i + 1);
     b.style.background = 'var(' + pastels[Math.floor(rand() * pastels.length)] + ')';
-    b.setAttribute('aria-label', 'Participant ' + (i + 1));
+    b.setAttribute('aria-label', 'Participant ' + (i + 1)); b.setAttribute('aria-pressed', 'false'); b.tabIndex = -1;
     b.addEventListener('click', () => show(i, b));
-    if (i === 26) { b.classList.add('met', 'current'); current = b; }
+    if (i === 26) { b.classList.add('met', 'current'); b.setAttribute('aria-pressed', 'true'); b.tabIndex = 0; current = b; }
     dotsEl.appendChild(b); buttons.push(b);
+  }
+
+  dotsEl.addEventListener('keydown', e => {
+    const k = buttons.indexOf(document.activeElement); if (k < 0) return;
+    const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 10, ArrowUp: -10, Home: -k, End: 99 - k }[e.key];
+    if (step === undefined) return;
+    e.preventDefault();
+    const n = Math.min(99, Math.max(0, k + step));
+    buttons.forEach(bt => { bt.tabIndex = -1; }); buttons.at(n).tabIndex = 0; buttons.at(n).focus();
+  });
+
+  // Quick links bar: appears once the hero links scroll away, highlights the current section
+  const topbar = document.getElementById('topbar');
+  const heroNav = document.querySelector('.hero nav');
+  if ('IntersectionObserver' in window && heroNav) {
+    new IntersectionObserver(([e]) => topbar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(heroNav);
+    const links = [...topbar.querySelectorAll('nav a')];
+    const secIo = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => { const on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('active', on); if (on) { a.setAttribute('aria-current', 'true'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else a.removeAttribute('aria-current'); });
+    }), { rootMargin: '-40% 0px -55% 0px' });
+    links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) secIo.observe(t); });
   }
 
   // Reveal sections as people scroll
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if ('IntersectionObserver' in window && !reduce) {
-    const groups = ['.thesis > *', 'section .head', '.crowd-body', '.step', '.value', '.growth', '.applies li', '.talk', '.formats', '.section-cta', '.principles > div', '.bring > div', '.path li', '.study', '.info .tile', '.route', '.ways', 'footer'];
+    const groups = ['.thesis > blockquote', '.thesis .eyebrow', '.lenses > div', '.thesis .closing', 'section .head', '.crowd-body', '.step', '.value', '.growth', '.applies li', '.talk', '.formats', '.section-cta', '.principles > div', '.bring > div', '.path li', '.study', '.info .tile', '.route', '.ways', 'footer'];
     const targets = [];
     groups.forEach(sel => document.querySelectorAll(sel).forEach((el, i) => {
       el.classList.add('sr');
@@ -760,7 +815,7 @@
   const copy = document.getElementById('copy');
   const mail = document.getElementById('mail');
   copy.addEventListener('click', () => {
-    const done = () => { copy.textContent = 'Copied'; setTimeout(() => copy.textContent = 'Copy email', 1800); };
+    const done = () => { document.getElementById('copystatus').textContent = 'Email address copied'; copy.textContent = 'Copied'; setTimeout(() => copy.textContent = 'Copy email', 1800); };
     const fallback = () => { const r = document.createRange(); r.selectNodeContents(mail); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = 'Selected, press copy'; setTimeout(() => copy.textContent = 'Copy email', 2400); };
     try { navigator.clipboard.writeText(mail.textContent).then(done, fallback); } catch (e) { fallback(); }
   });
